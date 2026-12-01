@@ -6,7 +6,7 @@ icon: material/robot-outline
 
 You have used AI assistants plenty. Today you'll look inside one. By the end of this lab you will have:
 
-- [ ] a Python project managed with `uv`, with its secrets kept in a `.env` file that git never sees
+- [ ] a Python project managed with `uv`, with its secrets kept in a `.env` file
 - [ ] a small language model running on your own laptop with Ollama
 - [ ] seen exactly how text becomes the tokens a model reads and pays for
 - [ ] read every line of a working agent loop and watched it reason, call tools, make mistakes and recover
@@ -429,7 +429,7 @@ uv run step3_langchain_agent.py "Which invoices are for more than their purchase
 
 *About 15 minutes.*
 
-Implement `lookup_policy` in `tools.py`. Test it on its own, then rerun question D.
+Implement `lookup_policy` in `tools.py`. Look at the section first. Then feel free to have AI help you, but review the code that is generated. One thing I want you to notice here is that this AI isn't magically doing things - we're writing Python code here to help it find relevant information. Once you've got the code, test it on its own, then rerun question D.
 
 ```bash
 uv run python -c "from tools import lookup_policy; print(lookup_policy.invoke({'topic': 'duplicate'}))"
