@@ -6,7 +6,7 @@ icon: material/sitemap-outline
 
 !!! warning "Draft"
 
-    This lab is not on the schedule yet, has no starter repo on GitHub, and steps may change. It was built and run on n8n 2.49.
+    This lab is not on the schedule yet, and steps may change. The [starter repo](https://github.com/BYU-IS-456/lab-n8n) is up, but your ClassMoji copy of it is not assigned yet. It was built and run on n8n 2.49.
 
 In Lab 1 you asked a model to triage every invoice, and a small model got about 70% of them right. Most of those decisions never needed a model. "Is the vendor inactive?" is a lookup. "Is the invoice more than 5% over the PO?" is arithmetic. In this lab you build the same triage in **n8n**, a tool that lets you draw an automation as boxes and arrows, and you find out which parts of the job belong to rules, which belong to a model, and what you give up when you hand the whole thing to an agent. By the end you will have:
 
