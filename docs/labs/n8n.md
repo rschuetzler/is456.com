@@ -6,7 +6,7 @@ icon: material/sitemap-outline
 
 !!! warning "Draft"
 
-    This lab is not on the schedule yet, and steps may change. The [starter repo](https://github.com/BYU-IS-456/lab-n8n) is up, but your ClassMoji copy of it is not assigned yet. Its workflows run correctly on n8n 3.4 in Docker, but the click-by-click steps were written on n8n 2.49 and are still being checked against 3.4, so a label may differ from your screen.
+    This lab is not on the schedule yet, and steps may change. The [starter repo](https://github.com/BYU-IS-456/lab-n8n) is up, but your ClassMoji copy of it is not assigned yet. It was tested on n8n 3.4.2 in Docker on Linux, not yet on a Mac or Windows laptop.
 
 In Lab 1 you asked a model to triage every invoice, and a small model got about 70% of them right. Most of those decisions never needed a model. "Is the vendor inactive?" is a lookup. "Is the invoice more than 5% over the PO?" is arithmetic. In this lab you build the same triage in **n8n**, a tool that lets you draw an automation as boxes and arrows, and you find out which parts of the job belong to rules, which belong to a model, and what you give up when you hand the whole thing to an agent. By the end you will have:
 
@@ -91,7 +91,14 @@ Open <http://localhost:5678>. n8n asks you to **Set up owner account**. This acc
 
 - Use any email and name. Leave the product-updates box unchecked.
 - Make up a new password. **Don't reuse a real one.**
-- On the next screen, about the n8n Assistant, choose **Set up later in Settings**.
+
+n8n then shows three screens before it lets you in. None of them matter for this lab:
+
+1. **Customize n8n to you**, a survey. Leave it blank and click **Get started**.
+2. **Get paid features for free**, an offer of a licence key by email. Click **Skip**.
+3. A page about the **n8n Assistant**. Click **Turn off for this instance**, then confirm with **Turn off n8n Assistant**.
+
+You should now see "Let's build your first automation".
 
 !!! note "Don't use the AI Assistant or the workflow builder for this lab"
 
