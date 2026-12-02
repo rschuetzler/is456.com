@@ -28,4 +28,12 @@ Each lab gives you the short version of every step first. If you know what to do
 
     [:octicons-arrow-right-24: Read the draft](labs/lab1.md)
 
+-   :material-sitemap-outline:{ .lg .middle } **Not yet scheduled · Workflow or agent? Learn n8n**
+
+    ---
+
+    Build invoice triage in n8n three ways: rules, rules with one model step, and an agent. Compare score, speed and explainability. *Draft.*
+
+    [:octicons-arrow-right-24: Read the draft](labs/n8n.md)
+
 </div>
