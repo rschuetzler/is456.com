@@ -6,7 +6,7 @@ icon: material/sitemap-outline
 
 !!! warning "Draft"
 
-    This lab is not on the schedule yet, and steps may change. The [starter repo](https://github.com/BYU-IS-456/lab-n8n) is up, but your ClassMoji copy of it is not assigned yet. It was built and run on n8n 2.49.
+    This lab is not on the schedule yet, and steps may change. The [starter repo](https://github.com/BYU-IS-456/lab-n8n) is up, but your ClassMoji copy of it is not assigned yet. It was built and run on n8n 2.49 started with `npx`; the Docker setup in Part 0 is still being tested.
 
 In Lab 1 you asked a model to triage every invoice, and a small model got about 70% of them right. Most of those decisions never needed a model. "Is the vendor inactive?" is a lookup. "Is the invoice more than 5% over the PO?" is arithmetic. In this lab you build the same triage in **n8n**, a tool that lets you draw an automation as boxes and arrows, and you find out which parts of the job belong to rules, which belong to a model, and what you give up when you hand the whole thing to an agent. By the end you will have:
 
@@ -40,35 +40,40 @@ You need Ollama and `qwen3:1.7b` from Lab 0, and your `prompt.md` from Lab 1.
 
 ### 0a. Start n8n
 
-n8n runs on your own laptop for this lab. Nothing you build leaves your machine.
+n8n runs on your own laptop for this lab, inside Docker. Nothing you build leaves your machine.
 
-=== "Node (npx)"
-
-    n8n needs Node 24 or newer. Check what you have:
-
-    ```bash
-    node --version
-    ```
-
-    If that prints `v24` or higher, start n8n:
-
-    ```bash
-    npx n8n
-    ```
-
-    The first run downloads n8n, which takes a few minutes. It's ready when you see `Editor is now accessible via: http://localhost:5678`. Leave this terminal open; closing it stops n8n.
-
-=== "Docker"
-
-    Use this if your Node is older than 24 and you already have Docker Desktop.
+1. If you don't have Docker Desktop, install it from <https://www.docker.com/products/docker-desktop/> and open it. Wait until it says the engine is running.
+2. In a terminal, start n8n:
 
     ```bash
     docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n
     ```
 
-    It's ready when you see `Editor is now accessible via: http://localhost:5678`. Leave this terminal open.
+The first run downloads the n8n image, which takes a few minutes. It's ready when you see `Editor is now accessible via: http://localhost:5678`. Leave this terminal open; closing it or pressing ++ctrl+c++ stops n8n. To start it again later, run the same command.
 
-    One thing is different for you later: inside the container, `localhost` is the container, not your laptop. Wherever this page says `http://localhost:11434`, use `http://host.docker.internal:11434`.
+!!! warning "Inside the container, `localhost` is not your laptop"
+
+    n8n runs in a container, which is its own small computer. From inside it, `localhost` means the container. To reach something running on your laptop, such as Ollama, n8n has to use the name `host.docker.internal`. You'll need this once, in [Part 3](#3b-add-the-model).
+
+    Your browser is not in the container, so you still open n8n at `localhost:5678`.
+
+??? info "Details: what that command does"
+
+    | Piece | What it does |
+    |---|---|
+    | `docker run` | Starts a container from an image, downloading the image if you don't have it |
+    | `-it` | Shows n8n's output in this terminal and lets ++ctrl+c++ stop it |
+    | `--rm` | Deletes the container when it stops. Your work is not in the container; see `-v` |
+    | `--name n8n` | Names the container so you can find it in Docker Desktop |
+    | `-p 5678:5678` | Connects port 5678 on your laptop to port 5678 in the container, so your browser can reach n8n |
+    | `-v n8n_data:/home/node/.n8n` | Keeps n8n's data in a Docker volume named `n8n_data`, which survives after the container is deleted |
+    | `docker.n8n.io/n8nio/n8n` | The image: n8n's official one |
+
+??? info "Linux, or no Docker: two other ways"
+
+    **Linux.** Docker on Linux doesn't define `host.docker.internal` for you, and Ollama only listens to your own machine by default. Add `--add-host=host.docker.internal:host-gateway` to the `docker run` command, and start Ollama with `OLLAMA_HOST=0.0.0.0` so the container can reach it.
+
+    **Without Docker.** If you have Node 24 or newer, `npx n8n` also starts n8n. n8n has deprecated this route and it prints a long list of warnings, but it works. If you use it, n8n is not in a container, so the Ollama address in Part 3 is `http://localhost:11434`.
 
 ### 0b. Create the owner account
 
@@ -96,7 +101,7 @@ It holds `observations.md` and an empty `workflows/` folder. There's no code to 
 
     n8n is a **workflow automation** tool. You connect **nodes** on a canvas. Each node does one job: fetch a web page, test a condition, change a field, call a model, send a message. It has ready-made nodes for hundreds of business apps, which is why companies use it to connect systems without writing a program for each connection. Zapier, Make and Microsoft Power Automate are the same kind of tool.
 
-    The version you're running is the free self-hosted one. Your workflows, your account and any credentials are stored in a folder named `.n8n` in your home directory (or in the `n8n_data` volume if you used Docker). Stopping n8n doesn't delete them.
+    The version you're running is the free self-hosted one. Your workflows, your account and any credentials are stored in a Docker volume named `n8n_data`, not in the container. Stopping n8n doesn't delete them.
 
 ---
 
@@ -296,7 +301,7 @@ Your misses include the invoices whose **note** asks Summit Ridge to pay a diffe
     | `other` | `Anything else` |
 
 4. Close the panel. The node has a small **Model** connector underneath it. Click its **+** and choose **Ollama Chat Model**.
-5. Open the **Credential** list and create a new credential. Set **Base URL** to `http://localhost:11434` and save. n8n tests the connection and tells you whether it worked.
+5. Open the **Credential** list and create a new credential. Set **Base URL** to `http://host.docker.internal:11434` and save. n8n tests the connection and tells you whether it worked. (Not `localhost`: see the warning in [Part 0](#0a-start-n8n).)
 6. Back in the model node, choose `qwen3:1.7b` under **Model**. Then use **Add Option** three times:
     - **Sampling Temperature**: `0`
     - **Context Length**: `8192`
@@ -439,9 +444,13 @@ Run it and add a sentence to question 13 about what you chose and what it scored
 
 ## Troubleshooting
 
-??? failure "`npx n8n` fails with an error about the Node version"
+??? failure "`docker run` says it cannot connect to the Docker daemon"
 
-    n8n 2 needs Node 24 or newer. Install the current Node LTS from <https://nodejs.org>, open a new terminal, and check `node --version` again. Or use the Docker tab in [Part 0](#0a-start-n8n).
+    Docker Desktop isn't running. Open it, wait until it says the engine is running, and run the command again.
+
+??? failure "`docker run` says the name `n8n` is already in use, or the port is already allocated"
+
+    n8n is already running, probably in another terminal. Open <http://localhost:5678>. To stop the old one, run `docker stop n8n`.
 
 ??? failure "The browser says it can't connect to `localhost:5678`"
 
@@ -457,7 +466,7 @@ Run it and add a sentence to question 13 about what you chose and what it scored
 
 ??? failure "The Ollama credential test fails"
 
-    Check that Ollama is running: open <http://localhost:11434> in your browser, which should say "Ollama is running". If you started n8n with Docker, the Base URL must be `http://host.docker.internal:11434`. If `localhost` fails without Docker, try `http://127.0.0.1:11434`.
+    Check that Ollama is running: open <http://localhost:11434> in your browser, which should say "Ollama is running". Then check the credential's Base URL. With Docker it must be `http://host.docker.internal:11434`, because `localhost` inside the container is the container. On Linux, see the Linux note in [Part 0](#0a-start-n8n).
 
 ??? failure "`qwen3:1.7b` isn't in the Model list"
 
