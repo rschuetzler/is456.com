@@ -268,7 +268,7 @@ In a real deployment these seven boxes are where the work would happen: release 
 2. Give it two conditions, with **AND** between them:
     - `{{ $json.decision }}` **String → is equal to** `{{ $json.expected.decision }}`
     - `{{ $json.reason_code }}` **String → is equal to** `{{ $json.expected.reason_code }}`
-3. Click **Execute** at the bottom of the canvas to run the whole workflow.
+3. Click **Execute workflow** at the bottom of the canvas to run the whole workflow.
 
 Read the numbers on the two arrows leaving **Right?**. The **true** arrow is your score out of 20. Open the node and look at its **false** output to see which cases you got wrong.
 
