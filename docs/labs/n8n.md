@@ -6,7 +6,7 @@ icon: material/sitemap-outline
 
 !!! warning "Draft"
 
-    This lab is not on the schedule yet, and steps may change. The [starter repo](https://github.com/BYU-IS-456/lab-n8n) is up, but your ClassMoji copy of it is not assigned yet. It was built and run on n8n 2.49 started with `npx`; the Docker setup in Part 0 is still being tested.
+    This lab is not on the schedule yet, and steps may change. The [starter repo](https://github.com/BYU-IS-456/lab-n8n) is up, but your ClassMoji copy of it is not assigned yet. Its workflows run correctly on n8n 3.4 in Docker, but the click-by-click steps were written on n8n 2.49 and are still being checked against 3.4, so a label may differ from your screen.
 
 In Lab 1 you asked a model to triage every invoice, and a small model got about 70% of them right. Most of those decisions never needed a model. "Is the vendor inactive?" is a lookup. "Is the invoice more than 5% over the PO?" is arithmetic. In this lab you build the same triage in **n8n**, a tool that lets you draw an automation as boxes and arrows, and you find out which parts of the job belong to rules, which belong to a model, and what you give up when you hand the whole thing to an agent. By the end you will have:
 
@@ -38,18 +38,29 @@ In Lab 1 you asked a model to triage every invoice, and a small model got about 
 
 You need Ollama and `qwen3:1.7b` from Lab 0, and your `prompt.md` from Lab 1.
 
-### 0a. Start n8n
+### 0a. Get the repo
+
+Clone this lab's repo, replacing `YOUR-GITHUB-USERNAME`, and move into it:
+
+```bash
+git clone https://github.com/BYU-IS-456/lab-n8n-YOUR-GITHUB-USERNAME.git
+cd lab-n8n-YOUR-GITHUB-USERNAME
+```
+
+It holds `compose.yaml`, which starts n8n, plus `observations.md` and an empty `workflows/` folder. There's no code to install.
+
+### 0b. Start n8n
 
 n8n runs on your own laptop for this lab, inside Docker. Nothing you build leaves your machine.
 
 1. If you don't have Docker Desktop, install it from <https://www.docker.com/products/docker-desktop/> and open it. Wait until it says the engine is running.
-2. In a terminal, start n8n:
+2. In a terminal, inside the repo folder, start n8n:
 
     ```bash
-    docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n
+    docker compose up
     ```
 
-The first run downloads the n8n image, which takes a few minutes. It's ready when you see `Editor is now accessible via: http://localhost:5678`. Leave this terminal open; closing it or pressing ++ctrl+c++ stops n8n. To start it again later, run the same command.
+The first run downloads the n8n image, which takes a few minutes. It's ready when you see `Editor is now accessible via: http://localhost:5678`. Leave this terminal open. Pressing ++ctrl+c++ stops n8n, and `docker compose up` starts it again with your work still there.
 
 !!! warning "Inside the container, `localhost` is not your laptop"
 
@@ -57,25 +68,24 @@ The first run downloads the n8n image, which takes a few minutes. It's ready whe
 
     Your browser is not in the container, so you still open n8n at `localhost:5678`.
 
-??? info "Details: what that command does"
+??? info "Details: what `compose.yaml` says"
 
-    | Piece | What it does |
+    Open the file; it's 25 lines and commented. `docker compose up` reads it and starts what it describes, so nobody has to type a long command correctly.
+
+    | Line | What it does |
     |---|---|
-    | `docker run` | Starts a container from an image, downloading the image if you don't have it |
-    | `-it` | Shows n8n's output in this terminal and lets ++ctrl+c++ stop it |
-    | `--rm` | Deletes the container when it stops. Your work is not in the container; see `-v` |
-    | `--name n8n` | Names the container so you can find it in Docker Desktop |
-    | `-p 5678:5678` | Connects port 5678 on your laptop to port 5678 in the container, so your browser can reach n8n |
-    | `-v n8n_data:/home/node/.n8n` | Keeps n8n's data in a Docker volume named `n8n_data`, which survives after the container is deleted |
-    | `docker.n8n.io/n8nio/n8n` | The image: n8n's official one |
+    | `image: docker.n8n.io/n8nio/n8n:3.4.2` | Which program to run: n8n's official image, at one fixed version so your screen matches this page |
+    | `ports: "127.0.0.1:5678:5678"` | Connects port 5678 on your laptop to port 5678 in the container, so your browser can reach n8n. The `127.0.0.1` means only your laptop can, not the network you're on |
+    | `volumes: n8n_data:/home/node/.n8n` | Keeps n8n's data in a Docker volume, which survives when the container is removed |
+    | `extra_hosts: host.docker.internal` | Makes sure the name `host.docker.internal` works on Linux as well as in Docker Desktop |
 
 ??? info "Linux, or no Docker: two other ways"
 
-    **Linux.** Docker on Linux doesn't define `host.docker.internal` for you, and Ollama only listens to your own machine by default. Add `--add-host=host.docker.internal:host-gateway` to the `docker run` command, and start Ollama with `OLLAMA_HOST=0.0.0.0` so the container can reach it.
+    **Linux.** Ollama only listens to your own machine by default, which doesn't include containers. Start Ollama with `OLLAMA_HOST=0.0.0.0` so n8n can reach it.
 
-    **Without Docker.** If you have Node 24 or newer, `npx n8n` also starts n8n. n8n has deprecated this route and it prints a long list of warnings, but it works. If you use it, n8n is not in a container, so the Ollama address in Part 3 is `http://localhost:11434`.
+    **Without Docker.** If you have Node 24 or newer, `npx n8n` also starts n8n. n8n has deprecated this route and it prints a long list of warnings, and you may get a different version from the one this page describes. If you use it, n8n is not in a container, so the Ollama address in Part 3 is `http://localhost:11434`.
 
-### 0b. Create the owner account
+### 0c. Create the owner account
 
 Open <http://localhost:5678>. n8n asks you to **Set up owner account**. This account exists only in the n8n on your laptop.
 
@@ -87,21 +97,11 @@ Open <http://localhost:5678>. n8n asks you to **Set up owner account**. This acc
 
     n8n can build workflows for you from a description. You'll want that later. Today you're learning what the boxes do, and you'll be asked to explain them.
 
-### 0c. Get the repo
-
-Clone this lab's repo, replacing `YOUR-GITHUB-USERNAME`:
-
-```bash
-git clone https://github.com/BYU-IS-456/lab-n8n-YOUR-GITHUB-USERNAME.git
-```
-
-It holds `observations.md` and an empty `workflows/` folder. There's no code to install.
-
 ??? info "Details: what n8n is, and where it stores things"
 
     n8n is a **workflow automation** tool. You connect **nodes** on a canvas. Each node does one job: fetch a web page, test a condition, change a field, call a model, send a message. It has ready-made nodes for hundreds of business apps, which is why companies use it to connect systems without writing a program for each connection. Zapier, Make and Microsoft Power Automate are the same kind of tool.
 
-    The version you're running is the free self-hosted one. Your workflows, your account and any credentials are stored in a Docker volume named `n8n_data`, not in the container. Stopping n8n doesn't delete them.
+    The version you're running is the free self-hosted one. Your workflows, your account and any credentials are stored in a Docker volume, not in the container. Stopping n8n doesn't delete them.
 
 ---
 
@@ -301,7 +301,7 @@ Your misses include the invoices whose **note** asks Summit Ridge to pay a diffe
     | `other` | `Anything else` |
 
 4. Close the panel. The node has a small **Model** connector underneath it. Click its **+** and choose **Ollama Chat Model**.
-5. Open the **Credential** list and create a new credential. Set **Base URL** to `http://host.docker.internal:11434` and save. n8n tests the connection and tells you whether it worked. (Not `localhost`: see the warning in [Part 0](#0a-start-n8n).)
+5. Open the **Credential** list and create a new credential. Set **Base URL** to `http://host.docker.internal:11434` and save. n8n tests the connection and tells you whether it worked. (Not `localhost`: see the warning in [Part 0](#0b-start-n8n).)
 6. Back in the model node, choose `qwen3:1.7b` under **Model**. Then use **Add Option** three times:
     - **Sampling Temperature**: `0`
     - **Context Length**: `8192`
@@ -444,17 +444,21 @@ Run it and add a sentence to question 13 about what you chose and what it scored
 
 ## Troubleshooting
 
-??? failure "`docker run` says it cannot connect to the Docker daemon"
+??? failure "`docker compose up` says it cannot connect to the Docker daemon"
 
     Docker Desktop isn't running. Open it, wait until it says the engine is running, and run the command again.
 
-??? failure "`docker run` says the name `n8n` is already in use, or the port is already allocated"
+??? failure "`docker compose up` says `no configuration file provided`"
 
-    n8n is already running, probably in another terminal. Open <http://localhost:5678>. To stop the old one, run `docker stop n8n`.
+    Your terminal isn't in the repo folder. `cd` into the folder that holds `compose.yaml` and run it again.
+
+??? failure "`docker compose up` says the port is already allocated"
+
+    Something is already using port 5678, probably n8n in another terminal. Open <http://localhost:5678>. To stop the old one, press ++ctrl+c++ in its terminal or run `docker compose down`.
 
 ??? failure "The browser says it can't connect to `localhost:5678`"
 
-    n8n isn't running. Look at the terminal where you started it. If you closed that terminal, run the start command again; your workflows are still there.
+    n8n isn't running. Look at the terminal where you started it. If you closed that terminal, run `docker compose up` in the repo folder again; your workflows are still there.
 
 ??? failure "A node shows `undefined`, or an expression is red"
 
@@ -466,7 +470,7 @@ Run it and add a sentence to question 13 about what you chose and what it scored
 
 ??? failure "The Ollama credential test fails"
 
-    Check that Ollama is running: open <http://localhost:11434> in your browser, which should say "Ollama is running". Then check the credential's Base URL. With Docker it must be `http://host.docker.internal:11434`, because `localhost` inside the container is the container. On Linux, see the Linux note in [Part 0](#0a-start-n8n).
+    Check that Ollama is running: open <http://localhost:11434> in your browser, which should say "Ollama is running". Then check the credential's Base URL. With Docker it must be `http://host.docker.internal:11434`, because `localhost` inside the container is the container. On Linux, see the Linux note in [Part 0](#0b-start-n8n).
 
 ??? failure "`qwen3:1.7b` isn't in the Model list"
 
