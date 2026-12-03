@@ -193,43 +193,47 @@ In Lab 1, `--facts` had Python work out the numbers before the model saw the cas
 
 1. After **Split into cases**, add an **Edit Fields (Set)** node. Rename it `Facts`.
 2. Turn on **Include Other Input Fields**. Without it the node throws away the rest of the case.
-3. Under **Fields to Set**, add these four fields. Type the name, pick the type, and paste the expression as the value:
+3. Under **Fields to Set**, add these five fields. Type the name, pick the type, and paste the expression as the value:
 
 | Name | Type | Value |
 |---|---|---|
 | `over_po` | Number | `{{ $json.invoice.amount - $json.po.amount }}` |
 | `allowed_variance` | Number | `{{ Math.min($json.po.amount * 0.05, 500) }}` |
-| `received_qty` | Number | `{{ $json.received?.quantity ?? 0 }}` |
 | `same_number_seen` | Boolean | `{{ $json.recent_invoices_from_vendor.some(r => r.vendor_invoice_number == $json.invoice.vendor_invoice_number) }}` |
 
 4. Click **Execute step** and check a few items in the Table view.
+| `missing_po` | Boolean | `{{ $json.invoice.amount > 2500 && !$json.po && !$json.recurring_contract_charge }}` |
+| `short_received` | Boolean | `{{ ($json.received?.quantity ?? 0) < $json.invoice.quantity && !$json.recurring_contract_charge }}` |
 
-??? info "Details: what those four expressions do"
+??? info "Details: what those five expressions do"
 
     - `over_po`: how much more the invoice is than the purchase order. Empty when there's no PO.
     - `allowed_variance`: 5% of the PO or $500, whichever is smaller. The same rule as Lab 1.
-    - `received_qty`: the quantity received, or `0` when there's no receiving record. The `?.` and `??` are JavaScript for "if this is missing, don't crash, use 0".
     - `same_number_seen`: true when one of the vendor's recent invoices has exactly the same invoice number as this one.
 
 ### 2b. Sort by the first rule that applies
+    - `missing_po`: true when the invoice is over $2,500, has no purchase order, and isn't a recurring contract charge. `&&` means "and", and `!` means "not", so `!$json.po` is true when there's no PO.
+    - `short_received`: true when fewer units were received than the invoice bills for, and it isn't a recurring contract charge. `$json.received?.quantity ?? 0` is the quantity received, or `0` when there's no receiving record. The `?.` and `??` are JavaScript for "if this is missing, don't crash, use 0".
+
+    The last two each combine several conditions into one true/false answer. A Switch rule can only test one thing, so the combining happens here.
 
 1. After **Facts**, add a **Switch** node. Rename it `Rules`. Leave **Mode** as **Rules**.
 2. Build the first rule. In the left box put `{{ $json.vendor.status }}`, choose the comparison **String → is equal to**, and type `inactive` on the right. Turn on **Rename Output** and name it `vendor_inactive`.
 3. Click **Add Routing Rule** for each of the others:
 
-| Output name | Conditions (all must be true) |
+| Output name | Condition |
 |---|---|
 | `vendor_inactive` | `{{ $json.vendor.status }}` **is equal to** `inactive` |
 | `vendor_pending` | `{{ $json.vendor.status }}` **is equal to** `pending_approval` |
 | `duplicate` | `{{ $json.same_number_seen }}` **Boolean → is true** |
-| `no_po` | `{{ $json.invoice.amount }}` **Number → is greater than** `2500`<br>`{{ $json.po }}` **Object → is empty**<br>`{{ $json.recurring_contract_charge }}` **Boolean → is false** |
-| `not_received` | `{{ $json.received_qty }}` **Number → is less than** `{{ $json.invoice.quantity }}`<br>`{{ $json.recurring_contract_charge }}` **Boolean → is false** |
+| `no_po` | `{{ $json.missing_po }}` **Boolean → is true** |
+| `not_received` | `{{ $json.short_received }}` **Boolean → is true** |
 | `over_tolerance` | `{{ $json.over_po }}` **Number → is greater than** `{{ $json.allowed_variance }}` |
 
 4. At the bottom, **Add option → Fallback Output → Extra Output**. Then **Add option → Rename Fallback Output** and name it `none of these`.
 5. Click **Execute step**. The output now has seven tabs, one per branch. Check that each case landed where you expect.
 
-A rule with more than one condition has an **AND** between them; leave it as AND. An item goes to the **first** rule it matches, from the top, so the order of the rules is the order the policy is checked in.
+Each rule tests one condition. Where the policy needs several things to be true at once, **Facts** has already combined them into a single true/false field. An item goes to the **first** rule it matches, from the top, so the order of the rules is the order the policy is checked in.
 
 !!! tip "Start with three"
 
@@ -279,7 +283,7 @@ Use the **Tidy Up** button at the bottom left when the canvas gets messy.
     4. What did you score with all six rules? Which cases are on the **false** output, and what do they have in common?
     5. Open **Executions** at the top and find your last run. How long did it take? Your best Lab 1 run on the same 20 cases took a minute or two. Why the difference?
     6. Every case in this set breaks at most one rule. Suppose an invoice arrived from an inactive vendor, for $4,000, with no PO. Which branch would it take? What in this workflow decides which reason wins, and where did that order come from?
-    7. Remove the "`recurring_contract_charge` is false" condition from `not_received` and run again. Which case breaks? Where in `policy.md` is the sentence that condition implements? Put it back.
+    7. In **Facts**, delete ` && !$json.recurring_contract_charge` from the end of the `short_received` expression and run again. Which case breaks? Where in `policy.md` is the sentence that piece implements? Put it back.
     8. Someone at Summit Ridge asks why invoice H-13 was held. How would you show them, using this workflow? Could you have done that with your Lab 1 prompt?
 
 ---
