@@ -6,7 +6,7 @@ icon: material/sitemap-outline
 
 !!! warning "Draft"
 
-    This lab is not on the schedule yet, and steps may change. The [starter repo](https://github.com/BYU-IS-456/lab-n8n) is up, but your ClassMoji copy of it is not assigned yet. It was tested on n8n 3.4.2 in Docker on Linux, not yet on a Mac or Windows laptop.
+    This lab is not on the schedule yet, and steps may change. The [starter repo](https://github.com/BYU-IS-456/lab-n8n) is up, but your ClassMoji copy of it is not assigned yet. It was tested on n8n 3.4.2 in Docker on Linux, not yet on a Mac or Windows laptop. The starter repo now runs 3.5.6, a security update.
 
 In Lab 1 you asked a model to triage every invoice, and a small model got about 70% of them right. Most of those decisions never needed a model. "Is the vendor inactive?" is a lookup. "Is the invoice more than 5% over the PO?" is arithmetic. In this lab you build the same triage in **n8n**, a tool that lets you draw an automation as boxes and arrows, and you find out which parts of the job belong to rules, which belong to a model, and what you give up when you hand the whole thing to an agent. By the end you will have:
 
@@ -74,7 +74,7 @@ The first run downloads the n8n image, which takes a few minutes. It's ready whe
 
     | Line | What it does |
     |---|---|
-    | `image: docker.n8n.io/n8nio/n8n:3.4.2` | Which program to run: n8n's official image, at one fixed version so your screen matches this page |
+    | `image: docker.n8n.io/n8nio/n8n:3.5.6` | Which program to run: n8n's official image, at one fixed version so your screen matches this page |
     | `ports: "127.0.0.1:5678:5678"` | Connects port 5678 on your laptop to port 5678 in the container, so your browser can reach n8n. The `127.0.0.1` means only your laptop can, not the network you're on |
     | `volumes: n8n_data:/home/node/.n8n` | Keeps n8n's data in a Docker volume, which survives when the container is removed |
     | `extra_hosts: host.docker.internal` | Makes sure the name `host.docker.internal` works on Linux as well as in Docker Desktop |
