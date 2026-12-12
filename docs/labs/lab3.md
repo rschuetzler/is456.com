@@ -222,7 +222,15 @@ Read the plan. Check it against the spec's **Constraints** section. Push back on
 
 ### 3b. Build in steps
 
-Let it build one step at a time. After each step:
+Let it build one step at a time.
+
+!!! note "The agent will ask to leave the sandbox"
+
+    The first time Codex runs `npm test`, every test that needs the database fails, with `EPERM` or a connection error on `127.0.0.1:5433`. The sandbox blocks network connections, and to the sandbox your local Postgres is the network. Codex will say so and ask to run the command again outside the sandbox.
+
+    This is the wall from Lab 2 doing its job. Read the command it's asking to run. If it's `npm test`, approve it. If it's anything else, ask why first.
+
+After each step:
 
 1. Run `npm test` yourself. Don't take its word for it.
 2. Read the change: `git diff`, or `/diff` inside Codex.
@@ -352,7 +360,7 @@ You may use the spec, your tests, the Node and Postgres documentation, and your 
 
 ??? failure "Codex can't reach the database when it runs the tests"
 
-    The sandbox blocks network connections, and to the sandbox the database is one. Approve the `npm test` command when it asks, or run the tests yourself and paste the output.
+    You'll see `EPERM` on `connect` to `127.0.0.1:5433`. The sandbox blocks network connections, and to the sandbox the database is one. Approve the `npm test` command when it asks, or run the tests yourself and paste the output. It can't start Docker for you either: the database has to be up before you start Codex.
 
 ??? failure "The agent rewrote one of my tests"
 
