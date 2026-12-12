@@ -23,6 +23,7 @@ nav = [
   ] },
   { "Week 8" = [
     { "Lab 5 — From process to agent spec" = "labs/lab5.md" },
+    { "Capstone 2 — The returns track" = "labs/capstone2-returns.md" },
   ] },
   { "Week 9" = [
     { "Lab 6 — Agent v1" = "labs/lab6.md" },

@@ -28,6 +28,10 @@ Your agent approves invoices for payment, and nothing stands between its decisio
 
     Every step starts with the short version. If you need more, open the **:material-chevron-right: fold** under the step. The **evals lead** drives today. Two parts need a teammate who has **not** read a particular file. Decide now who that is, and that person doesn't open `evals/gate_drill.py`.
 
+!!! note "Two tracks"
+
+    Your team builds for invoices or for returns. This page uses the **invoices** track for its examples. If your team builds for **returns and refunds**, every step and question is the same and the names change: keep [the returns track page](capstone2-returns.md#lab-8) open next to this one.
+
 ---
 
 ## Part 0 — Set up

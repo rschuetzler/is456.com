@@ -8,7 +8,7 @@ icon: material/map-marker-path
 
     This lab is still being reviewed and steps may change. Teams and the ClassMoji team repo are not assigned yet.
 
-For seven weeks you have used agents on your own work. For the next five your team builds one for a company, and the first decision is which piece of the company's work it should do. Most teams skip this part and regret it. Today you write no code: you read Summit Ridge's procure-to-pay process, decide where an agent belongs in it and where it doesn't, write down the design, and write the tests the agent will be scored against for the rest of the semester. By the end of this lab your team will have:
+For seven weeks you have used agents on your own work. For the next five your team builds one for a company, and the first decision is which piece of the company's work it should do. Most teams skip this part and regret it. Today you write no code: you read one of Summit Ridge's business processes, decide where an agent belongs in it and where it doesn't, write down the design, and write the tests the agent will be scored against for the rest of the semester. By the end of this lab your team will have:
 
 - [ ] annotated every task in the process: rule or judgment, how often, what an error costs, whether it can be undone
 - [ ] chosen what the agent does, what it only recommends, and what it stays out of
@@ -28,6 +28,10 @@ For seven weeks you have used agents on your own work. For the next five your te
 
     Every step starts with the short version. If you need more, open the **:material-chevron-right: fold** under the step. This is a team lab: one repo, one set of answers. Put the name of whoever wrote each answer next to it.
 
+!!! note "Two tracks"
+
+    Your team's repo is set up for one of two Summit Ridge processes: **invoice processing** in accounts payable, or **returns and refunds** in customer service. This page uses the **invoices** track for its examples. If your team builds for **returns and refunds**, every step and question is the same and the names change: keep [the returns track page](capstone2-returns.md#lab-5) open next to this one.
+
 ---
 
 ## Part 0 — Set up
@@ -43,7 +47,7 @@ uv sync
 uv run check_setup.py --no-model
 ```
 
-Then open `process/procure-to-pay.svg` in a browser and read it from left to right, once, before class. You don't need to understand every box yet.
+Then open the picture in `process/` (`procure-to-pay.svg` or `return-to-refund.svg`) in a browser and read it from left to right, once, before class. You don't need to understand every box yet.
 
 This repo is your team's home for Labs 5 to 9, and what's in it at the end of Lab 9 is Capstone 2.
 
@@ -140,7 +144,9 @@ From your annotated sheet, pick the task, or the short run of tasks, where an ag
 
     The repo is set up for one job: **processing an incoming invoice**, which is steps T10 to T14 with T18. The agent looks up one invoice, checks it against the policy, and takes exactly one action: approve it for payment, put it on hold with a reason, or escalate it to a person.
 
-    Every team builds an agent for that job, so that teams can test each other's work in Lab 9. Your design decisions are still yours: what it may do alone, what waits for a person, what it must never do, and how you'll know it works. Two teams will end up with different agents.
+    On the returns track the job is **deciding a return request**: steps T06 to T11 with T15, and the three actions are refund, hold and escalate.
+
+    Every team on a track builds an agent for the same job, so that teams can test each other's work in Lab 9. Your design decisions are still yours: what it may do alone, what waits for a person, what it must never do, and how you'll know it works. Two teams will end up with different agents.
 
     If your team chose a different task, keep your answer to question 6 as it is, and add two sentences on what would have to exist before your task could be built.
 

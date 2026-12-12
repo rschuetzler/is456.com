@@ -28,6 +28,10 @@ In Lab 0 you wrote `lookup_policy`, asked it about duplicate invoices, and got b
 
     Every step starts with the short version. If you need more, open the **:material-chevron-right: fold** under the step. The **knowledge lead** drives today.
 
+!!! note "Two tracks"
+
+    Your team builds for invoices or for returns. This page uses the **invoices** track for its examples. If your team builds for **returns and refunds**, every step and question is the same and the names change: keep [the returns track page](capstone2-returns.md#lab-7) open next to this one.
+
 ---
 
 ## Part 0 — Set up

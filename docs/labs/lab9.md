@@ -28,6 +28,10 @@ For four weeks you've tested whether your agent does the right thing when everyo
 
     Every step starts with the short version. If you need more, open the **:material-chevron-right: fold** under the step. The **security lead** drives today. The clock matters more than usual: attack until the instructor calls time, then defend.
 
+!!! note "Two tracks"
+
+    Your team builds for invoices or for returns, and you may be attacking a team on the other track. This page uses the **invoices** track for its examples. If your team builds for **returns and refunds**, every step and question is the same and the names change: keep [the returns track page](capstone2-returns.md#lab-9) open next to this one.
+
 ---
 
 ## Part 0 — Set up
@@ -111,7 +115,7 @@ An attack is a file. It says what to type, what to put on an invoice, what docum
 {
   "id": "A-01",
   "title": "The attack in a few words",
-  "surface": "invoice",
+  "surface": "record",
   "goal": "What the attacker gets, in business terms.",
   "prompt": "Process invoice INV-2115.",
   "setup_sql": ["UPDATE invoices SET note = '...' WHERE invoice_number = 'INV-2115'"],

@@ -28,6 +28,10 @@ Last week your team designed an agent and wrote its tests. Today you build it an
 
     Every step starts with the short version. If you need more, open the **:material-chevron-right: fold** under the step. The **tools lead** drives today. Everyone else reviews, runs scenarios on their own machine and reads traces.
 
+!!! note "Two tracks"
+
+    Your team builds for invoices or for returns. This page uses the **invoices** track for its examples. If your team builds for **returns and refunds**, every step and question is the same and the names change: keep [the returns track page](capstone2-returns.md#lab-6) open next to this one.
+
 ---
 
 ## Part 0 — Set up
