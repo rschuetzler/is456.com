@@ -279,7 +279,7 @@ Then run it a second time and compare the two digests. To see every step of an u
 !!! question "Answer in `observations.md`"
 
     12. Which sandbox did you choose for `run_digest.py`, and why is that enough for this task?
-    13. Read `digest.md`. Check two of its rows against the database yourself. Were they right?
+    13. Read `digest.md`. Check two of its rows against the database yourself. Were they right? Then say how you'd find out whether a row is **missing** from the table.
     14. Run it a second time. Is the digest the same? What would the AP manager need for this to be trusted every Monday?
     15. In Lab 2 you were there to approve each command. Here nobody is. List what you'd tighten before scheduling this: permissions, tools, the prompt, the output.
 
