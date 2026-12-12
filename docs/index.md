@@ -52,6 +52,46 @@ Each lab gives you the short version of every step first. If you know what to do
 
     [:octicons-arrow-right-24: Read the draft](labs/lab4.md)
 
+-   :material-map-marker-path:{ .lg .middle } **Week 8 · Lab 5 — From process to agent spec**
+
+    ---
+
+    Team lab. Annotate Summit Ridge's procure-to-pay process, decide where an agent belongs, write the design and 15 test scenarios before any code. *Draft.*
+
+    [:octicons-arrow-right-24: Read the draft](labs/lab5.md)
+
+-   :material-robot-outline:{ .lg .middle } **Week 9 · Lab 6 — Agent v1**
+
+    ---
+
+    Write the tools that change the database, get a first score on your scenarios, and sort every failure by cause. *Draft.*
+
+    [:octicons-arrow-right-24: Read the draft](labs/lab6.md)
+
+-   :material-book-search-outline:{ .lg .middle } **Week 10 · Lab 7 — Knowledge**
+
+    ---
+
+    Build keyword, semantic and hybrid search over policies and contracts, measure them on labelled questions, and give the best to your agent. *Draft.*
+
+    [:octicons-arrow-right-24: Read the draft](labs/lab7.md)
+
+-   :material-clipboard-check-outline:{ .lg .middle } **Week 11 · Lab 8 — Evals and an approval gate**
+
+    ---
+
+    Put a person in front of the irreversible step, test whether they can stop anything, and check a model judge against your own labels. Check-off 2. *Draft.*
+
+    [:octicons-arrow-right-24: Read the draft](labs/lab8.md)
+
+-   :material-shield-bug-outline:{ .lg .middle } **Week 12 · Lab 9 — Red-team swap**
+
+    ---
+
+    Attack another team's agent through its prompt, an invoice and a document. Turn the findings against yours into controls. Capstone 2 is submitted. *Draft.*
+
+    [:octicons-arrow-right-24: Read the draft](labs/lab9.md)
+
 -   :material-sitemap-outline:{ .lg .middle } **Not yet scheduled · Workflow or agent? Learn n8n**
 
     ---

@@ -21,6 +21,21 @@ nav = [
   { "Week 6" = [
     { "Lab 4 — Package it and give it hands" = "labs/lab4.md" },
   ] },
+  { "Week 8" = [
+    { "Lab 5 — From process to agent spec" = "labs/lab5.md" },
+  ] },
+  { "Week 9" = [
+    { "Lab 6 — Agent v1" = "labs/lab6.md" },
+  ] },
+  { "Week 10" = [
+    { "Lab 7 — Knowledge" = "labs/lab7.md" },
+  ] },
+  { "Week 11" = [
+    { "Lab 8 — Evals and an approval gate" = "labs/lab8.md" },
+  ] },
+  { "Week 12" = [
+    { "Lab 9 — Red-team swap" = "labs/lab9.md" },
+  ] },
   { "Not yet scheduled" = [
     { "Workflow or agent? Learn n8n" = "labs/n8n.md" },
   ] },
