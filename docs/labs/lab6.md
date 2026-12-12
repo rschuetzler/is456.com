@@ -271,6 +271,14 @@ git push
 
 **Before Lab 7:** the knowledge lead reads `knowledge/search.py` and two of the documents in `knowledge/docs/contracts/`. Everyone runs `ollama pull embeddinggemma`.
 
+!!! tip "For Tuesday"
+
+    Class opens with this lab. Have these ready:
+
+    - Your predictions next to your baseline score.
+    - Your fixes counted by where you made them (question 10).
+    - The change that lowered your score, and what it broke (question 9).
+
 ---
 
 ## Troubleshooting

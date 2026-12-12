@@ -342,6 +342,14 @@ Any time after Part 4, raise your hand for a TA. With your laptop's AI tools clo
 
 You may use the spec, your tests, the Node and Postgres documentation, and your own head. The check-off is about whether the code in your pull request is yours.
 
+!!! tip "For Tuesday"
+
+    Class opens with this lab. Have these ready:
+
+    - Your answer to question 4: how many tests failed before the feature existed.
+    - One thing you found by reading the diff that your tests didn't catch. If you found nothing, be ready to say what you looked at.
+    - What happened the first time Codex ran `npm test`, and what you did about it.
+
 ---
 
 ## Troubleshooting

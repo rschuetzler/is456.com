@@ -352,6 +352,14 @@ git push
 
 Do this yourself, in your own terminal. Pushing is submitting: your last push before the deadline counts.
 
+!!! tip "For Tuesday"
+
+    Class opens with this lab. Have these ready:
+
+    - Both reports open, and the number of commands each run took (`uv run show_session.py` counts them).
+    - Your `AGENTS.md`. We'll put a few side by side.
+    - Your answer to question 7: what changed between the two reports, and what caused it.
+
 ---
 
 ## Troubleshooting

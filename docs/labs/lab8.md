@@ -270,6 +270,14 @@ git push
 
 **Before Lab 9:** everyone reads `security/rules-of-engagement.md`. The security lead reads `security/attacks/README.md`. Lab 9 is the last lab in this repo, and Capstone 2 is submitted at the end of it.
 
+!!! tip "For Tuesday"
+
+    Class opens with this lab. Have these ready:
+
+    - Your drill numbers: wrong approvals caught with the bare screen and with yours, and seconds per request.
+    - One disagreement with the judge where the judge was right (question 8).
+    - Your three sentences for Priya Raman (question 12). We'll vote.
+
 ---
 
 ## Troubleshooting

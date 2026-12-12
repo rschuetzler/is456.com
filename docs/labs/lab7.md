@@ -258,6 +258,14 @@ git push
 
 **Before Lab 8:** the evals lead reads `evals/approval.py` and `evals/judge.py`. Lab 8 is Check-off 2: any member of the team can be asked to explain any layer of the agent and make a small change to it, with a TA and no AI.
 
+!!! tip "For Tuesday"
+
+    Class opens with this lab. Have these ready:
+
+    - Your results table for the three searches.
+    - Your scenario score and tokens per scenario, before and after the knowledge tool (questions 11 and 12).
+    - One case of right passage, wrong answer (question 13).
+
 ---
 
 ## Troubleshooting

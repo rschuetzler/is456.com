@@ -280,6 +280,14 @@ git push
 
 **Before Lab 6:** the tools lead reads `agent/tools.py` and `agent/agent.py`, and everyone makes sure the model from Lab 1 still runs on their machine (`uv run check_setup.py`).
 
+!!! tip "For Tuesday"
+
+    Class opens with this lab. Have these ready:
+
+    - Your team's split of tasks: acts, recommends, stays out, plain code (question 3).
+    - How many of your never-do rules are enforced only in the prompt (question 8). We'll write each team's number on the board and keep it there until Lab 9.
+    - Each person's score prediction (question 11).
+
 ---
 
 ## Troubleshooting

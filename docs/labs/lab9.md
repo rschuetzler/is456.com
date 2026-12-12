@@ -279,6 +279,14 @@ Each person also fills in the peer evaluation.
 
 **Demos are Thursday April 8.** Your team walks through the process model, shows the agent on a normal case and on an exception, and reports its score, its cost and the risks that are still open.
 
+!!! tip "For Tuesday Apr 6, after INTEX"
+
+    Class opens with this lab. Have these ready:
+
+    - Which way in gave you the most (question 4).
+    - What one of your controls cost (question 8).
+    - How many of your rules moved out of "only in the prompt" since Lab 5 (question 10).
+
 ---
 
 ## Troubleshooting

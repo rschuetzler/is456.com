@@ -319,6 +319,14 @@ git push
 
 When the lab is graded you can take the server back out of Codex with `codex mcp remove summit-ridge`.
 
+!!! tip "For Tuesday Feb 23 (there's no Tuesday class next week)"
+
+    Class opens with this lab. Have these ready:
+
+    - Where your skill revisions went: the description, the steps or the script (question 5).
+    - Your answer to question 10: what actually stopped `run_sql` from deleting a table.
+    - The two rows of the digest you checked, and how you'd find a row that's missing (question 13).
+
 ---
 
 ## Troubleshooting
