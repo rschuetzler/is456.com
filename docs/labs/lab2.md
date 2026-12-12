@@ -192,7 +192,7 @@ When it says it's finished, read `report/report-v1.md`.
 
 !!! note
 
-    The report is tidy and reads like someone careful wrote it. So did the wrong answers in Lab 1.
+    The report is tidy and reads like someone careful wrote it. So did the wrong answers in Lab 1. You can't tell which kind this is by reading it.
 
 ??? info "Details: it wrote a script. Is that cheating?"
 
@@ -221,11 +221,27 @@ Use a spreadsheet, SQL, a calculator or a few lines of code you write yourself. 
 
 !!! question "Answer in `observations.md`"
 
-    7. For each number that didn't match: what did the agent do with the data that you did differently? Who was right?
+    7. Did your three numbers match? For each that didn't: what did the agent do with the data that you did differently, and who was right? If all three matched: what did you have to notice about the files to get the same number?
     8. The request asks for "the second half of 2026". Does the report cover it? How does the report say so?
     9. List every decision the agent made about the data without asking you (what to count, what to leave out, what to treat as the same thing). Mark the ones the report tells the reader about.
 
 Compare your list for question 9 with a teammate's. Their agent had the same files and the same request. Did it make the same decisions?
+
+### 3b. Elena writes back
+
+You send the report. An hour later:
+
+> Thanks, this is close. A few things before Friday, and these go for every spend report from now on:
+>
+> 1. **Rent isn't vendor spend** in a budget review. Take Echo Ridge Properties out of the total and the ranking and show it on its own line underneath.
+> 2. **Freight and logistics are one line.** Bonneville Freight and Lone Cone Logistics get added together and ranked as "Logistics".
+> 3. **Don't call it the second half** if a month is missing. Head it with the months it covers. No estimates for the missing one.
+> 4. **If we paid something twice, that's still money out the door.** Keep it in the total and put it first in the list of things that look off, with both payment references.
+> 5. **Show me it ties out.** End with a table: for each file, how many rows it has, how many you counted, how many you left out and why, and the total counted.
+>
+> — Elena
+
+None of that is in the folder. The agent couldn't have known it, however good the model is. A new hire wouldn't have known it either.
 
 ---
 
@@ -233,14 +249,14 @@ Compare your list for question 9 with a teammate's. Their agent had the same fil
 
 *About 20 minutes.*
 
-Everything you found in Part 3, you would have to explain to the agent again tomorrow. `AGENTS.md` is where you write it down once. Codex reads the file at the start of every session in this folder and puts it in the context window ahead of whatever you type.
+Everything you found in Part 3, and everything Elena just told you, you would have to explain to the agent again tomorrow. `AGENTS.md` is where you write it down once. Codex reads the file at the start of every session in this folder and puts it in the context window ahead of whatever you type.
 
 ### 4a. Write it
 
 Create `AGENTS.md` in the repo folder, in your editor, by hand. It should have two kinds of content:
 
 - **Facts about this data** that you learned in Part 3: what each export is, how the two formats differ, what the columns mean, anything in the files that isn't what it looks like.
-- **Rules for how to work**: what counts as spend and what doesn't, what to do when something is ambiguous, how every number must be produced, what the report must tell the reader, where scratch work goes.
+- **Rules for how to work**: Elena's five points, in your own words, and anything else you'd want every time: what to do when something is ambiguous, how every number must be produced, where scratch work goes.
 
 Keep it under a page. Write it the way you'd brief a new hire who is quick and careful and has never seen these files.
 
@@ -277,7 +293,7 @@ Then give it exactly the same request as before, with one change:
 Read request.md and do what it asks. Save the report as report/report-v2.md.
 ```
 
-Don't mention Part 3. Whatever it does differently has to come from `AGENTS.md`.
+Don't mention Part 3 or Elena's reply. Whatever it does differently has to come from `AGENTS.md`.
 
 ### 4c. Compare
 
@@ -290,7 +306,7 @@ Put the two reports side by side.
     12. Which of your `AGENTS.md` instructions did the agent not follow, or follow only partly? How could you tell?
     13. You wrote those instructions once. Name one thing that belongs in `AGENTS.md` and one thing that should stay in the prompt you type, and say why.
 
-If a number is still wrong, fix `AGENTS.md`, not the report, and run it once more as `report-v3.md`.
+Check the new total and the new fifth-place line yourself, the way you did in Part 3. If the report missed one of Elena's points or a number is wrong, fix `AGENTS.md`, not the report, and run it once more as `report-v3.md`.
 
 ---
 
