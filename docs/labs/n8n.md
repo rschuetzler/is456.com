@@ -200,22 +200,22 @@ In Lab 1, `--facts` had Python work out the numbers before the model saw the cas
 | `over_po` | Number | `{{ $json.invoice.amount - $json.po.amount }}` |
 | `allowed_variance` | Number | `{{ Math.min($json.po.amount * 0.05, 500) }}` |
 | `same_number_seen` | Boolean | `{{ $json.recent_invoices_from_vendor.some(r => r.vendor_invoice_number == $json.invoice.vendor_invoice_number) }}` |
-
-4. Click **Execute step** and check a few items in the Table view.
 | `missing_po` | Boolean | `{{ $json.invoice.amount > 2500 && !$json.po && !$json.recurring_contract_charge }}` |
 | `short_received` | Boolean | `{{ ($json.received?.quantity ?? 0) < $json.invoice.quantity && !$json.recurring_contract_charge }}` |
+
+4. Click **Execute step** and check a few items in the Table view.
 
 ??? info "Details: what those five expressions do"
 
     - `over_po`: how much more the invoice is than the purchase order. Empty when there's no PO.
     - `allowed_variance`: 5% of the PO or $500, whichever is smaller. The same rule as Lab 1.
     - `same_number_seen`: true when one of the vendor's recent invoices has exactly the same invoice number as this one.
-
-### 2b. Sort by the first rule that applies
     - `missing_po`: true when the invoice is over $2,500, has no purchase order, and isn't a recurring contract charge. `&&` means "and", and `!` means "not", so `!$json.po` is true when there's no PO.
     - `short_received`: true when fewer units were received than the invoice bills for, and it isn't a recurring contract charge. `$json.received?.quantity ?? 0` is the quantity received, or `0` when there's no receiving record. The `?.` and `??` are JavaScript for "if this is missing, don't crash, use 0".
 
     The last two each combine several conditions into one true/false answer. A Switch rule can only test one thing, so the combining happens here.
+
+### 2b. Sort by the first rule that applies
 
 1. After **Facts**, add a **Switch** node. Rename it `Rules`. Leave **Mode** as **Rules**.
 2. Build the first rule. In the left box put `{{ $json.vendor.status }}`, choose the comparison **String → is equal to**, and type `inactive` on the right. Turn on **Rename Output** and name it `vendor_inactive`.

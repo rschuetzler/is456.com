@@ -82,7 +82,7 @@ uv run -m agent.agent "Process invoice INV-2101."
 
 Read every line it prints. Then open two files side by side:
 
-- `agent/agent.py`. `build_agent()` is the same `create_agent` call you made in Lab 1, and `run()` records each step so that it can be saved as a trace.
+- `agent/agent.py`. `build_agent()` is the same `create_agent` call you saw in Lab 0, and `run()` records each step so that it can be saved as a trace.
 - `agent/tools.py`. The three read tools are finished. Below them is `record_action()`, and below that are three write tools that return an error.
 
 `record_action()` is the only function in the repo that changes an invoice. Read its docstring: it enforces three rules in code, whatever the model says.

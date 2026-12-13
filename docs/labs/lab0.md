@@ -59,7 +59,7 @@ Close and reopen your terminal, then check with `mise --version`.
 
 ??? info "Details: what mise is, and what that command set up"
 
-    Every tool in this course (`uv`, Ollama, and later ones) has its own installer, and each OS installs it differently. mise replaces all of that with one command: `mise use -g <tool>` installs the latest version of a tool, and `mise upgrade` updates everything you've installed. The `-g` means global: the tool works in every folder, not just this project. Without the `-g`, you can specific different tools (like different Python versions) for each folder, keeping your dependencies separate.
+    Every tool in this course (`uv`, Ollama, and later ones) has its own installer, and each OS installs it differently. mise replaces all of that with one command: `mise use -g <tool>` installs the latest version of a tool, and `mise upgrade` updates everything you've installed. The `-g` means global: the tool works in every folder, not just this project. Without the `-g`, you can specify different tools (like different Python versions) for each folder, keeping your dependencies separate.
 
     The command does two things. It installs `mise` into `~/.local/bin`, and it makes your terminal find the tools mise installs. On macOS and Linux it adds a line to `~/.zshrc` or `~/.bashrc`. On Windows it adds mise's `shims` folder to your `Path`.
 
