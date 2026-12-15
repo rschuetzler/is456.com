@@ -69,7 +69,7 @@ Then create your `.env` and check everything:
 
 ```ini title=".env"
 MODEL=qwen3:1.7b
-OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_BASE_URL=http://127.0.0.1:11434
 NUM_CTX=8192
 TEMPERATURE=0 # (1)!
 ```
