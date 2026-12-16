@@ -142,8 +142,8 @@ uv run -m knowledge.eval_retrieval semantic --misses
 
 !!! question "Answer in `observations/lab7.md`"
 
-    6. Fill in the semantic row of the table. Which type of question got better, and which got worse?
-    7. Find one identifier question that keyword search got right and semantic search got wrong. What did semantic search return instead, and why might a model think that was close?
+    6. Fill in the semantic row of the table. Which type of question got better? Did any type get worse?
+    7. Compare the two lists of misses. Find one question that one method got right and the other got wrong. What did the method that missed return instead, and why might that have looked close?
 
 ---
 
@@ -218,7 +218,7 @@ A rule can check that it searched and didn't act. Whether the answer is *right* 
 
 ```bash
 uv run run_scenarios.py --check
-uv run run_scenarios.py --note "search_knowledge replaces lookup_policy (hybrid)"
+uv run run_scenarios.py --note "search_knowledge replaces lookup_policy"
 ```
 
 Compare with your last row in `runs.csv` from Lab 6.
