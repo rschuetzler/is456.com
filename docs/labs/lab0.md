@@ -261,7 +261,7 @@ HF_TOKENIZER=Qwen/Qwen3-1.7B
 
 ??? info "Details: getting the Hugging Face token, step by step"
 
-    Hugging Face is where most open models, including ours, are published. You'll use it in Part 1 to download your model's tokenizer.
+    Hugging Face is where most open models, including the ones we'll be using, are published. You'll use it in Part 1 to download your model's tokenizer. You can download things without a token, but a token is free, and makes things faster.
 
     1. Create a free account at <https://huggingface.co/join> (or sign in).
     2. Go to **Settings → Access Tokens** and click **Create new token**.
@@ -362,9 +362,13 @@ uv run step1_chat.py --temperature 0   # randomness turned all the way down
 
 *About 25 minutes.*
 
+Agents are like chatbots you interacted with in the previous step, but with a couple important differences: (1) they have access to external tools, and (2) they typically operate in a loop, taking multiple rounds to accomplish their goal.As you recall from the step 1 chatbot, it answered the question without even seeing an invoice. An agent operates in a similar way, but iteratively it tries to accomplish the task it's been given to do.
+
+In this first example, we're going to give our agent access to a SQL tool so it can look up information from our company's database.
+
 ### 2a. Read before you run
 
-Open `step2_agent_loop.py` and `tools.py`. The entire agent is the `run_agent()` function, about 30 lines. **Don't run anything yet.**
+Open `step2_agent_loop.py` and `tools.py`. The entire agent is the `run_agent()` function, about 30 lines. **Don't run anything yet.** For comparison, you can also look at the `step1_chat.py` file to see how it works in comparison.
 
 !!! question "Answer in `observations.md`"
 
@@ -372,7 +376,7 @@ Open `step2_agent_loop.py` and `tools.py`. The entire agent is the `run_agent()`
     7. Who runs the SQL query: the model or your Python code? What exactly does the model produce instead?
     8. How does the loop decide it's finished? Name both ways it can stop.
     9. What is in `messages` by the third step? Why does the whole list get sent to the model every time?
-    10. In `tools.py`, where does the model get its description of each tool? What would happen if a docstring were wrong?
+    10. In `tools.py`, where does the model get its description of each tool? What do you think would happen if a docstring were wrong?
 
 ### 2b. Run it and watch
 

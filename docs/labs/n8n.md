@@ -117,12 +117,12 @@ You should now see "Let's build your first automation".
 *About 15 minutes.*
 
 ### 1a. A trigger
+Every workflow starts with a **trigger**: the event that makes it run. Read the list before you choose. Yours will run when you press a button, which is the right trigger while you're building.
 
 1. On the home page choose **Build a workflow**. (If you don't see that, use the **+** at the top left and pick **Workflow**.)
 2. Click the name **My workflow** at the top and rename it `Triage by rules`.
 3. Click **Add first step…** and choose **Trigger manually**.
 
-Every workflow starts with a **trigger**: the event that makes it run. Read the list before you choose. Yours will run when you press a button, which is the right trigger while you're building.
 
 ### 1b. Fetch the cases
 
@@ -137,7 +137,7 @@ Every workflow starts with a **trigger**: the event that makes it run. Read the 
 
 The node's panel has three columns: **INPUT** on the left, the node's settings in the middle, **OUTPUT** on the right. The output is one item with one field, `data`, holding the whole file as text. These are the 20 labelled cases from the end of Lab 1.
 
-4. Click the node's name at the top of the panel and rename it `Get cases`. Close the panel with the **X** or ++esc++.
+4. Click the node's name (currently `HTTP Request`) at the top of the panel and rename it `Get cases`. Close the panel with the **X** or ++esc++.
 
 ### 1c. Turn one blob into 20 items
 
@@ -150,7 +150,8 @@ The node's panel has three columns: **INPUT** on the left, the node's settings i
 
 3. Click **Execute step**. The output is now **20 items**.
 4. Switch the output between **Schema**, **Table** and **JSON** with the buttons above it. Find case `H-08` in the JSON view and read it.
-5. Rename the node `Split into cases` and close the panel.
+5. Look back at the code to understand what it does.
+6. Rename the node `Split into cases` and close the panel.
 
 n8n saves your workflow as you go. There's no save button.
 
@@ -160,16 +161,8 @@ n8n saves your workflow as you go. There's no save button.
 
     The label on each arrow tells you how many items went down it. That number is how you'll read your score later.
 
-    The Code node is the escape hatch for anything no node does. You used it because the file has one JSON object per line, which no built-in node splits. Use it sparingly: a workflow made of Code nodes is a program that's harder to read than a program.
+    The Code node is useful when there's not a node to do what you want. You used it here because the file has one JSON object per line, and there's not a built-in node to split that up. Use it sparingly: a workflow made of Code nodes is just a script that's harder to read.
 
-??? info "Details: expressions"
-
-    Anything inside `{{ }}` in a node's settings is an **expression**: JavaScript that n8n evaluates for each item. `$json` is the current item.
-
-    - `{{ $json.invoice.amount }}` is this item's invoice amount.
-    - `{{ $json.vendor.status }}` is its vendor's status.
-
-    You don't have to type them. With a node's panel open, drag a field from the **INPUT** column into a setting and n8n writes the expression for you. A setting that holds an expression shows a preview of the result underneath it.
 
 !!! question "Answer in `observations.md`"
 
@@ -183,13 +176,22 @@ n8n saves your workflow as you go. There's no save button.
 
 *About 25 minutes.*
 
-This is what you're building. Cases come in on the left, one node sorts them by the first rule they break, each branch records a decision, and the last node checks the decision against the answer:
+This is what you're building. Cases come in on the left, one node sorts them by the first rule they break, each branch records a decision, and the last node checks the decision against the case's `expected` answer. The number it gets right out of 20 is your score:
 
 ![The finished rules workflow after a run: 20 items go into the Rules node, split across seven branches, come back together in a Merge node, and the Right? node shows 17 items on its true output and 3 on its false output.](img/n8n-rules.png)
 
 ### 2a. Compute the facts
 
 In Lab 1, `--facts` had Python work out the numbers before the model saw the case. Here a node does it.
+
+??? info "Details: expressions"
+
+    Anything inside `{{ }}` in a node's settings is an **expression**: JavaScript that n8n evaluates for each item. `$json` is the current item.
+
+    - `{{ $json.invoice.amount }}` is this item's invoice amount.
+    - `{{ $json.vendor.status }}` is its vendor's status.
+
+    You don't have to type them. With a node's panel open, drag a field from the **INPUT** column into a setting and n8n writes the expression for you. A setting that holds an expression shows a preview of the result underneath it.
 
 1. After **Split into cases**, add an **Edit Fields (Set)** node. Rename it `Facts`.
 2. Turn on **Include Other Input Fields**. Without it the node throws away the rest of the case.
@@ -237,7 +239,7 @@ Each rule tests one condition. Where the policy needs several things to be true 
 
 !!! tip "Start with three"
 
-    If you're short on time, build `vendor_inactive`, `vendor_pending` and `no_po` first, finish 2c to 2e with four branches, and look at your score. Then come back and add the other three. Watching the score climb as you add rules is the point.
+    If you're short on time, build `vendor_inactive`, `vendor_pending` and `no_po` first, finish 2c to 2e with four branches, and look at your score. Then come back and add the other three. Watching the score climb as you add rules is part of the fun.
 
 ### 2c. Record a decision on each branch
 
@@ -255,7 +257,7 @@ Each rule tests one condition. Where the policy needs several things to be true 
 | `over_tolerance` | `hold` | `over_tolerance` |
 | `none of these` (name the node `Pay`) | `pay` | `ok` |
 
-In a real deployment these seven boxes are where the work would happen: release the payment, message purchasing, open a ticket for the AP manager. Today each one writes down what it would have done.
+In a real deployment these seven boxes would become the actual steps to complete the job: release the payment, message purchasing, open a ticket for the AP manager. In our example, we're just recording what would be done.
 
 ### 2d. Bring the branches back together
 
