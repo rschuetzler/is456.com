@@ -6,7 +6,7 @@ icon: material/source-pull
 
 !!! warning "Draft"
 
-    This lab is still being reviewed and steps may change. Your ClassMoji copy of the starter repo is not assigned yet.
+    This lab is still being reviewed and steps may change. The Code Blue assignment for this lab isn't open yet.
 
 In Lab 2 the agent wrote a report and you checked three numbers afterwards. That's backwards for software: by the time the code exists, it's too late to decide what "right" means. Today you add one feature to a working app the way a professional team does it with an agent: spec, tests, small steps, a diff you've read, and a pull request someone else reviews. By the end of this lab you will have:
 
@@ -39,8 +39,8 @@ The app is **Summit Ridge Outfitters'** accounts payable inbox: a small Express 
 You need Codex from Lab 2, Node 22 or newer, and Docker Desktop running. Clone the repo, replacing `YOUR-GITHUB-USERNAME`:
 
 ```bash
-git clone https://github.com/BYU-IS-456/lab-3-feature-YOUR-GITHUB-USERNAME.git
-cd lab-3-feature-YOUR-GITHUB-USERNAME
+git clone https://github.com/BYU-IS-456/is456-2027-lab-3-feature-YOUR-GITHUB-USERNAME.git
+cd is456-2027-lab-3-feature-YOUR-GITHUB-USERNAME
 npm install
 ```
 

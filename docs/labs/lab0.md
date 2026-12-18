@@ -165,23 +165,25 @@ ollama run qwen3:1.7b   # ask it anything, then type /bye
 
 ### 0.3 Get the starter code and build the environment
 
-1. Sign in to [ClassMoji](https://classmoji.io) with your GitHub account and verify your BYU email.
-2. Accept the invitation to the **BYU-IS-456** GitHub organization. GitHub emails it to you, or open <https://github.com/orgs/BYU-IS-456/invitation>.
+1. Open the Lab 0 assignment link from your instructor and sign in to **Code Blue** with your GitHub account. Code Blue makes your own copy of the starter code.
+2. Accept the **repository invitation**. Code Blue's status page links to it, and GitHub also emails it to you. The status page finishes a few seconds after you accept.
 3. Clone your copy of the starter code, replacing `YOUR-GITHUB-USERNAME`, and build the environment:
 
 ```bash
-git clone https://github.com/BYU-IS-456/lab-0-setup-YOUR-GITHUB-USERNAME.git
-cd lab-0-setup-YOUR-GITHUB-USERNAME
+git clone https://github.com/BYU-IS-456/is456-2027-lab-0-setup-YOUR-GITHUB-USERNAME.git
+cd is456-2027-lab-0-setup-YOUR-GITHUB-USERNAME
 uv sync # (1)!
 ```
 
 1.  Reads `.python-version`, `pyproject.toml` and `uv.lock`, then installs Python 3.15 and every package into `.venv/`. Open the fold below for what each file does.
 
-??? info "Details: ClassMoji and your repo"
+??? info "Details: Code Blue and your repo"
 
-    ClassMoji hands out starter code for every lab. When a lab opens, it copies the starter code into a new GitHub repository for each student, named after the lab and your GitHub username. That copy is yours: you commit and push to it, and pushing is how you submit.
+    Code Blue hands out starter code for every lab. Each lab has its own assignment link. When you open it, Code Blue copies the starter code into a new private GitHub repository named after the course, the lab and your GitHub username, and invites you to it. It's a fresh copy with one starting commit, not a fork. That copy is yours: you commit and push to it, and pushing to `main` is how you submit. Only you and the course staff can see it.
 
-    You'll only see your repo after you've accepted the organization invitation. If you've accepted it and `git clone` still says the repository isn't found, check the spelling of your username, then ask for help.
+    Every lab sends its own invitation, so you'll accept one each time. You'll only see your repo after you've accepted it. If `git clone` says the repository isn't found, check the status page for an invitation you haven't accepted, then check the spelling of your username, then ask for help.
+
+    GitHub invitations expire after 7 days. If yours did, Code Blue sends a new one within a day, or your instructor can resend it. On the first day of class GitHub may hold some invitations until the next day. The status page shows when yours will arrive.
 
 ??? info "Details: what `uv sync` just did, and how to run code"
 

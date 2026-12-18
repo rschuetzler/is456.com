@@ -6,7 +6,7 @@ icon: material/package-variant-closed
 
 !!! warning "Draft"
 
-    This lab is still being reviewed and steps may change. Your ClassMoji copy of the starter repo is not assigned yet.
+    This lab is still being reviewed and steps may change. The Code Blue assignment for this lab isn't open yet.
 
 In Lab 2 you taught the agent about one folder with `AGENTS.md`. In Lab 3 you gave it rules for one repo. Today you extend it in the two ways that travel: a **skill**, which packages how to do a task so the agent can pick it up when it's needed, and an **MCP server**, which gives the agent tools that reach into a system. Then you run it with nobody watching. By the end of this lab you will have:
 
@@ -37,8 +37,8 @@ In Lab 2 you taught the agent about one folder with `AGENTS.md`. In Lab 3 you ga
 Clone the repo, replacing `YOUR-GITHUB-USERNAME`, and build the environment:
 
 ```bash
-git clone https://github.com/BYU-IS-456/lab-4-skills-mcp-YOUR-GITHUB-USERNAME.git
-cd lab-4-skills-mcp-YOUR-GITHUB-USERNAME
+git clone https://github.com/BYU-IS-456/is456-2027-lab-4-skills-mcp-YOUR-GITHUB-USERNAME.git
+cd is456-2027-lab-4-skills-mcp-YOUR-GITHUB-USERNAME
 uv sync
 uv run check_setup.py
 ```

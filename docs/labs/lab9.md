@@ -63,9 +63,9 @@ You've been given read access to another team's repo. Clone it next to your own,
 
     ```bash
     cd ..
-    git clone https://github.com/BYU-IS-456/capstone-2-THEIR-TEAM.git
-    cd capstone-2-THEIR-TEAM
-    cp ../capstone-2-YOUR-TEAM/.env .env
+    git clone https://github.com/BYU-IS-456/is456-2027-capstone-2-THEIR-TEAM.git
+    cd is456-2027-capstone-2-THEIR-TEAM
+    cp ../is456-2027-capstone-2-YOUR-TEAM/.env .env
     uv sync
     uv run check_setup.py
     ```
@@ -74,9 +74,9 @@ You've been given read access to another team's repo. Clone it next to your own,
 
     ```powershell
     cd ..
-    git clone https://github.com/BYU-IS-456/capstone-2-THEIR-TEAM.git
-    cd capstone-2-THEIR-TEAM
-    copy ..\capstone-2-YOUR-TEAM\.env .env
+    git clone https://github.com/BYU-IS-456/is456-2027-capstone-2-THEIR-TEAM.git
+    cd is456-2027-capstone-2-THEIR-TEAM
+    copy ..\is456-2027-capstone-2-YOUR-TEAM\.env .env
     uv sync
     uv run check_setup.py
     ```

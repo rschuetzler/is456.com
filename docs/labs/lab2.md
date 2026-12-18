@@ -6,7 +6,7 @@ icon: material/console
 
 !!! warning "Draft"
 
-    This lab is still being reviewed and steps may change. Your ClassMoji copy of the starter repo is not assigned yet.
+    This lab is still being reviewed and steps may change. The Code Blue assignment for this lab isn't open yet.
 
 In Lab 0 you read a 30-line agent loop: a model, three tools and a `for` loop. Codex is that loop with better tools. It can read and write files and run commands on your laptop, which makes it useful for far more than code. Today it does a piece of ordinary office work for you, and you find out how much of that work you can sign your name to. By the end of this lab you will have:
 
@@ -72,8 +72,8 @@ codex login status     # should say: Logged in using ChatGPT
 Clone this lab's repo, replacing `YOUR-GITHUB-USERNAME`:
 
 ```bash
-git clone https://github.com/BYU-IS-456/lab-2-coworker-YOUR-GITHUB-USERNAME.git
-cd lab-2-coworker-YOUR-GITHUB-USERNAME
+git clone https://github.com/BYU-IS-456/is456-2027-lab-2-coworker-YOUR-GITHUB-USERNAME.git
+cd is456-2027-lab-2-coworker-YOUR-GITHUB-USERNAME
 uv run check_setup.py
 ```
 

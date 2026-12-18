@@ -6,7 +6,7 @@ icon: material/clipboard-check-outline
 
 !!! warning "Draft"
 
-    This lab is still being reviewed and steps may change. The [starter repo](https://github.com/BYU-IS-456/lab1) is up, but your ClassMoji copy of it is not assigned yet.
+    This lab is still being reviewed and steps may change. The [starter repo](https://github.com/BYU-IS-456/lab1) is up, but the Code Blue assignment for it isn't open yet.
 
 In Lab 0 you judged the agent by reading its answers and deciding whether they looked right. That works for six questions. It doesn't work when a prompt has to handle thousands of invoices, or when you change the prompt and need to know whether you made it better or worse. By the end of this lab you will have:
 
@@ -39,8 +39,8 @@ The task comes from **Summit Ridge Outfitters** again. Every invoice that arrive
 You already have `uv`, Ollama and `qwen3:1.7b` from Lab 0. Clone this lab's repo, replacing `YOUR-GITHUB-USERNAME`, and build the environment:
 
 ```bash
-git clone https://github.com/BYU-IS-456/lab-1-evals-YOUR-GITHUB-USERNAME.git
-cd lab-1-evals-YOUR-GITHUB-USERNAME
+git clone https://github.com/BYU-IS-456/is456-2027-lab-1-evals-YOUR-GITHUB-USERNAME.git
+cd is456-2027-lab-1-evals-YOUR-GITHUB-USERNAME
 uv sync
 ```
 

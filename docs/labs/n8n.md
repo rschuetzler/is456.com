@@ -6,7 +6,7 @@ icon: material/sitemap-outline
 
 !!! warning "Draft"
 
-    This lab is not on the schedule yet, and steps may change. The [starter repo](https://github.com/BYU-IS-456/lab-n8n) is up, but your ClassMoji copy of it is not assigned yet. It was tested on n8n 3.4.2 in Docker on Linux, not yet on a Mac or Windows laptop. The starter repo now runs 3.5.6, a security update.
+    This lab is not on the schedule yet, and steps may change. The [starter repo](https://github.com/BYU-IS-456/lab-n8n) is up, but the Code Blue assignment for it isn't open yet. It was tested on n8n 3.4.2 in Docker on Linux, not yet on a Mac or Windows laptop. The starter repo now runs 3.5.6, a security update.
 
 In Lab 1 you asked a model to triage every invoice, and a small model got about 70% of them right. Most of those decisions never needed a model. "Is the vendor inactive?" is a lookup. "Is the invoice more than 5% over the PO?" is arithmetic. In this lab you build the same triage in **n8n**, a tool that lets you draw an automation as boxes and arrows, and you find out which parts of the job belong to rules, which belong to a model, and what you give up when you hand the whole thing to an agent. By the end you will have:
 
@@ -43,8 +43,8 @@ You need Ollama and `qwen3:1.7b` from Lab 0, and your `prompt.md` from Lab 1.
 Clone this lab's repo, replacing `YOUR-GITHUB-USERNAME`, and move into it:
 
 ```bash
-git clone https://github.com/BYU-IS-456/lab-n8n-YOUR-GITHUB-USERNAME.git
-cd lab-n8n-YOUR-GITHUB-USERNAME
+git clone https://github.com/BYU-IS-456/is456-2027-lab-n8n-YOUR-GITHUB-USERNAME.git
+cd is456-2027-lab-n8n-YOUR-GITHUB-USERNAME
 ```
 
 It holds `compose.yaml`, which starts n8n, plus `observations.md` and an empty `workflows/` folder. There's no code to install.

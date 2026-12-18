@@ -6,7 +6,7 @@ icon: material/map-marker-path
 
 !!! warning "Draft"
 
-    This lab is still being reviewed and steps may change. Teams and the ClassMoji team repo are not assigned yet.
+    This lab is still being reviewed and steps may change. Teams and the Code Blue team assignment aren't set up yet.
 
 For seven weeks you have used agents on your own work. For the next five your team builds one for a company, and the first decision is which piece of the company's work it should do. Most teams skip this part and regret it. Today you write no code: you read one of Summit Ridge's business processes, decide where an agent belongs in it and where it doesn't, write down the design, and write the tests the agent will be scored against for the rest of the semester. By the end of this lab your team will have:
 
@@ -41,8 +41,8 @@ For seven weeks you have used agents on your own work. For the next five your te
 Clone your team's repo, replacing `YOUR-TEAM`, and build the environment:
 
 ```bash
-git clone https://github.com/BYU-IS-456/capstone-2-YOUR-TEAM.git
-cd capstone-2-YOUR-TEAM
+git clone https://github.com/BYU-IS-456/is456-2027-capstone-2-YOUR-TEAM.git
+cd is456-2027-capstone-2-YOUR-TEAM
 uv sync
 uv run check_setup.py --no-model
 ```
