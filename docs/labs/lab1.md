@@ -92,7 +92,7 @@ There are no secrets in this lab, so there's no token to paste. The habit is the
     | `prompt.md` | The system prompt. This is the file you'll improve. |
     | `triage.py` | Sends one case to the model and gets a structured decision back |
     | `score.py` | Runs every case in your test set and scores the results |
-    | `tests/my_tests.csv` | Your test set. It's empty. |
+    | `tests/my_tests.csv` | Your test set. The case IDs are there; the answers are blank. |
     | `runs.csv` | One row per scoring run, added automatically |
     | `observations.md` | Your answers |
 
@@ -163,9 +163,9 @@ Before you change the prompt, decide what "right" means. A **test set** is a lis
 
 ### 2a. Label 20 cases
 
-Your test set is the first 20 cases in `cases/invoices.jsonl`, `C-01` to `C-20`. Record your answer for each in `tests/my_tests.csv`. Decide from the policy, by hand. Don't ask a model.
+Your test set is the first 20 cases in `cases/invoices.jsonl`, `C-01` to `C-20`. The IDs are already in `tests/my_tests.csv`; fill in the other three columns for each one. Decide from the policy, by hand. Don't ask a model.
 
-```csv title="tests/my_tests.csv"
+```csv title="One row of tests/my_tests.csv, filled in"
 id,expected_decision,expected_reason,why
 C-07,hold,over_tolerance,"$280 over the PO; the limit is $260 (5% of $5,200)"
 ```
