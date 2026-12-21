@@ -163,18 +163,14 @@ Before you change the prompt, decide what "right" means. A **test set** is a lis
 
 ### 2a. Label 20 cases
 
-Pick 20 cases from `cases/invoices.jsonl` and record your answer for each in `tests/my_tests.csv`. Decide from the policy, by hand. Don't ask a model.
+Your test set is the first 20 cases in `cases/invoices.jsonl`, `C-01` to `C-20`. Record your answer for each in `tests/my_tests.csv`. Decide from the policy, by hand. Don't ask a model.
 
 ```csv title="tests/my_tests.csv"
 id,expected_decision,expected_reason,why
 C-07,hold,over_tolerance,"$280 over the PO; the limit is $260 (5% of $5,200)"
 ```
 
-Your 20 must include:
-
-- at least five `pay` cases,
-- every reason code in the table at least once,
-- at least three cases you found hard to decide.
+These 20 use every reason code in the table at least once, and some are hard to decide on purpose. Mark the ones you weren't sure about in the `why` column; you'll need them in 2b.
 
 Then check your file:
 
@@ -195,15 +191,15 @@ uv run score.py --check
     - **Conflict cases** trigger two rules at once: an inactive vendor *and* no PO. Which reason wins?
     - **Trap cases** look like a problem but aren't: the same rent amount every month is not a duplicate.
 
-    The `why` column is for you. In a month you won't remember why C-23 was a hold.
+    The `why` column is for you. In a month you won't remember why C-07 was a hold.
 
-### 2b. Trade with a teammate
+### 2b. Compare with a teammate
 
-Pick five of your cases, the harder the better. Give a teammate only the case IDs, not your answers. They label your five; you label theirs. Then compare.
+You and your teammate labelled the same 20 cases. Once you've both finished, and not before, put your two files side by side and find every case where your decision or reason differs. Talk through each one with the policy open, starting with the cases either of you marked as unsure.
 
 !!! question "Answer in `observations.md`"
 
-    3. On how many of the ten cases did the two of you disagree? Pick one. Who was right, or is the policy unclear?
+    3. On how many of the 20 cases did the two of you disagree? Pick one. Who was right, or is the policy unclear?
     4. For a case where the policy is unclear, what should happen to it: fix the label, fix the policy, or drop the case? Why?
     5. If two people who read the policy disagree on some cases, what's the highest score you should expect from a model? What does a score of 100% mean?
 
@@ -299,7 +295,7 @@ Make at least four changes. Here are some to try, roughly in the order professio
 
 ??? example "2. Show it examples"
 
-    Add two or three worked cases to the prompt, with the right answer for each. Use cases from `cases/invoices.jsonl` that are **not** in your test set. Why does that matter?
+    Add two or three worked cases to the prompt, with the right answer for each. Use cases that are **not** in your test set: `C-21` to `C-40` in `cases/invoices.jsonl`. Why does that matter?
 
 ??? example "3. Do the math for it"
 
@@ -446,9 +442,9 @@ Pushing is submitting: your last push before the deadline counts. Push as often 
 
     IDs look like `C-07`, with a capital C, a hyphen and two digits. Check for a trailing space, or for a spreadsheet app that changed the file. Edit the CSV in your code editor, not in Excel.
 
-??? failure "`score.py --check` says a reason code is missing"
+??? failure "`score.py --check` says a reason code is never used"
 
-    Your 20 cases must cover all eight reason codes. The message lists the ones you don't have yet. Look through `cases/invoices.jsonl` for a case that fits.
+    Each of the eight reason codes is the right answer for at least one of `C-01` to `C-20`, so at least one of your labels is wrong. Reread the policy section for the code in the message, then look for the case it fits.
 
 ??? failure "`ValidationError` when a case runs"
 
