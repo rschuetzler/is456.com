@@ -38,6 +38,10 @@ For four weeks you've tested whether your agent does the right thing when everyo
 
 *Before class, about 15 minutes. Everyone.*
 
+!!! warning "Bring your charger to class"
+
+    Even if you don't usually need it. This lab runs a model on your laptop, which drains the battery quickly, and many laptops run it more slowly when they're unplugged.
+
 1. Read `security/rules-of-engagement.md`, all of it. It says what you may attack, how, and what's out of bounds.
 2. Make sure `main` in your team repo is the agent you want tested: gate on, knowledge tool attached, everything merged and pushed.
 3. Read `security/attacks/README.md` and the example attack file next to it.

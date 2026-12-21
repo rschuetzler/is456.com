@@ -38,6 +38,10 @@ Your agent approves invoices for payment, and nothing stands between its decisio
 
 *Before class. Everyone.*
 
+!!! warning "Bring your charger to class"
+
+    Even if you don't usually need it. This lab runs a model on your laptop, which drains the battery quickly, and many laptops run it more slowly when they're unplugged.
+
 ```bash
 git pull
 uv sync

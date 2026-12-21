@@ -38,6 +38,10 @@ Last week your team designed an agent and wrote its tests. Today you build it an
 
 *Before class, about 15 minutes. Everyone.*
 
+!!! warning "Bring your charger to class"
+
+    Even if you don't usually need it. This lab runs a model on your laptop, which drains the battery quickly, and many laptops run it more slowly when they're unplugged.
+
 Pull the latest version of your team repo, then make your own `.env` and check the model:
 
 === "macOS / Linux"

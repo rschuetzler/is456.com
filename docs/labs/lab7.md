@@ -38,6 +38,10 @@ In Lab 0 you wrote `lookup_policy`, asked it about duplicate invoices, and got b
 
 *Before class, about 10 minutes. Everyone.*
 
+!!! warning "Bring your charger to class"
+
+    Even if you don't usually need it. This lab runs a model on your laptop, which drains the battery quickly, and many laptops run it more slowly when they're unplugged.
+
 ```bash
 git pull
 uv sync

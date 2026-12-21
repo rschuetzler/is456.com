@@ -36,6 +36,10 @@ The task comes from **Summit Ridge Outfitters** again. Every invoice that arrive
 
 *Before class, about 10 minutes.*
 
+!!! warning "Bring your charger to class"
+
+    Even if you don't usually need it. This lab runs a model on your laptop, which drains the battery quickly, and many laptops run it more slowly when they're unplugged.
+
 You already have `uv`, Ollama and `qwen3:1.7b` from Lab 0. Clone this lab's repo, replacing `YOUR-GITHUB-USERNAME`, and build the environment:
 
 ```bash

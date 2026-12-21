@@ -33,6 +33,10 @@ The agent works for the accounts payable team at **Summit Ridge Outfitters**, th
 
 *Before class, about 30 minutes.*
 
+!!! warning "Bring your charger to class"
+
+    Even if you don't usually need it. This lab runs a model on your laptop, which drains the battery quickly, and many laptops run it more slowly when they're unplugged.
+
 ### 0.0 Install mise (recommended)
 
 [mise](https://mise.jdx.dev/) installs and updates developer tools with the same command on every OS. The install steps below show the **mise** command first. If you'd rather not use mise, skip to [0.1](#01-install-uv) and pick your OS's tab instead. Either way, pick your OS's tab in steps if there is no mise tab. In future labs where dev tools are required, I'll provide mise instructions along with the OS-specific instructions.
