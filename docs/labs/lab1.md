@@ -203,7 +203,15 @@ You and your teammate labelled the same 20 cases. Once you've both finished, and
     4. For a case where the policy is unclear, what should happen to it: fix the label, fix the policy, or drop the case? Why?
     5. If two people who read the policy disagree on some cases, what's the highest score you should expect from a model? What does a score of 100% mean?
 
-Fix any labels you changed your mind about before you go on. From here on, **don't edit your test set to make the score go up.**
+Fix any labels you changed your mind about. Then compare your labels with the instructor's:
+
+```bash
+uv run score.py --verify
+```
+
+It lists the cases where your label differs from the instructor's, but not what the instructor's label is. Reread the policy for each one. If you were wrong, fix the label. If you still think you're right, keep it and say why in the `why` column.
+
+From here on, **don't edit your test set to make the score go up.**
 
 ---
 
