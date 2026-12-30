@@ -8,7 +8,7 @@ icon: material/book-search-outline
 
     This lab is still being reviewed and steps may change. The embedding model hasn't been timed on the lab machines yet.
 
-In Lab 0 you wrote `lookup_policy`, asked it about duplicate invoices, and got back most of the policy. Question 17 asked why, and promised a proper fix in Lab 7. This is it. Your agent now has more to read than one policy: there are procedures, and a contract for each major supplier, and the contracts change what the right answer is. Today you build three ways to search them, measure which one finds the right passage, and give the best one to your agent. By the end of this lab your team will have:
+In Lab 4 you wrote `lookup_policy`, asked it about duplicate invoices, and got back most of the policy. The setup question asked why, and promised a proper fix in Lab 7. This is it. Your agent now has more to read than one policy: there are procedures, and a contract for each major supplier, and the contracts change what the right answer is. Today you build three ways to search them, measure which one finds the right passage, and give the best one to your agent. By the end of this lab your team will have:
 
 - [ ] measured keyword search on a labelled set of questions, and seen which kind it misses
 - [ ] built semantic search with a local embedding model, and measured that
@@ -99,7 +99,7 @@ Copy the numbers into the table in `observations/lab7.md`. Then read the misses.
 
 ??? info "Details: how the keyword search works"
 
-    `keyword_search()` in `knowledge/search.py` is about 20 lines and uses a formula called BM25, which has been the standard for keyword ranking since the 1990s. A chunk scores higher when it contains the question's words, higher still when those words are rare across all the chunks, and a little lower when the chunk is long. That's the whole idea. Your Lab 0 `lookup_policy` did the first part and skipped the other two, which is why "duplicate invoices" matched nearly every section: every section says "invoice".
+    `keyword_search()` in `knowledge/search.py` is about 20 lines and uses a formula called BM25, which has been the standard for keyword ranking since the 1990s. A chunk scores higher when it contains the question's words, higher still when those words are rare across all the chunks, and a little lower when the chunk is long. That's the whole idea. Your Lab 4 `lookup_policy` did the first part and skipped the other two, which is why "duplicate invoices" matched nearly every section: every section says "invoice".
 
     `tokenize()` decides what a word is. It keeps `TR-000913` and `RN-70D` as single words, on purpose.
 

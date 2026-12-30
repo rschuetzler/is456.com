@@ -329,7 +329,7 @@ uv run show_session.py --full 7      # everything in step 7
 
 !!! question "Answer in `observations.md`"
 
-    14. This is the same loop as `run_agent()` in Lab 0. What are Codex's tools, as far as you can tell from the session? How do they differ from `run_sql` and `lookup_policy`?
+    14. This is the same loop as `run_agent()` in Lab 0. What are Codex's tools, as far as you can tell from the session? How do they differ from `count_letters` and `find_words`?
     15. Find one step where the agent checked its own work, and one place where it should have and didn't.
     16. Elena will repeat these numbers to the CFO. What would you change in the report, or tell her, before you sent it?
 

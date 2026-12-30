@@ -8,11 +8,11 @@ You have used AI assistants plenty. Today you'll look inside one. By the end of 
 
 - [ ] a Python project managed with `uv`, with its secrets kept in a `.env` file
 - [ ] a small language model running on your own laptop with Ollama
-- [ ] seen exactly how text becomes the tokens a model reads and pays for
+- [ ] seen how text becomes the tokens a model reads, and why that makes it bad at spelling
 - [ ] read every line of a working agent loop and watched it reason, call tools, make mistakes and recover
-- [ ] changed the agent by giving it a new tool, and seen how that changes its behavior
+- [ ] fixed what the model is bad at by giving it tools, including one you wrote
 
-The agent works for the accounts payable team at **Summit Ridge Outfitters**, the company whose procure-to-pay process we'll use all semester. It can query the company's purchasing database and read its purchasing policy, and it can't change anything.
+The agent helps with word puzzles. Language models can write a sonnet and still miscount the r's in *strawberry*, and today you'll find out why. Then you'll fix it the way real systems do: let the model handle the language, and give it code for the parts that have to be exact. From Lab 1 on, the same idea goes to work on a company's invoices, where a wrong count costs money.
 
 !!! abstract "At a glance"
 
@@ -237,7 +237,7 @@ uv sync # (1)!
 
 ```ini title=".env"
 MODEL=qwen3:1.7b
-OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_BASE_URL=http://127.0.0.1:11434
 NUM_CTX=8192 # (1)!
 HF_TOKEN=hf_yourTokenHere # (2)!
 HF_TOKENIZER=Qwen/Qwen3-1.7B
@@ -313,9 +313,9 @@ Fix the first `FAIL` it reports and run it again until every line passes. The fi
 
 ## Part 1 — What the model actually sees
 
-*About 10 minutes.*
+*About 25 minutes.*
 
-In this section, you'll run the qwen3 model's tokenizer. An LLM doesn't read words like we do. It uses a tokenizer to break words down into tokens. Those tokens are the basic measurement that's used for pretty much everything in an LLM. Speed is measured in tokens/second. Cost is measured in dollars or cents per token. Starting to see things in tokens will help you better understand some limitations of LLMs.
+An LLM doesn't read words like we do. A tokenizer breaks the text into tokens first, and the model works with those. Tokens are the basic unit for pretty much everything in an LLM: speed is measured in tokens per second, and cost in dollars per million tokens. Once you start seeing text as tokens, some of the strange things LLMs get wrong make more sense. In this part you'll run the qwen3 model's tokenizer, then ask the model a question any seven-year-old can answer.
 
 ### 1a. Tokens
 
@@ -326,33 +326,51 @@ uv run step1_tokens.py "your text here"
 
 ??? info "What a tokenizer is"
 
-    This downloads the tokenizer for your model from Hugging Face, using your token. A tokenizer is the fixed dictionary that turns text into the numbered pieces (tokens) a model reads and writes. Models never see letters or words, only token IDs.
+    This downloads the tokenizer for your model from Hugging Face, using your token. A tokenizer is the fixed dictionary that turns text into the numbered pieces (tokens) a model reads and writes. The model gets the token IDs. It never gets the letters inside them.
 
 !!! question "Answer in `observations.md`"
 
-    1. How is `INV-1045 for $20,440.00` split up? What does that suggest about asking a language model to do math?
-    2. `strawberry` is one token. Why might a model struggle to count the r's in it?
-    3. The script ends with the "fixed cost" of every agent step. What is it, and where does it come from?
+    1. `strawberry` shows up three ways: in a sentence, in quotes and in capitals. How is each one split? How many tokens does your own full name take?
+    2. The model gets the token IDs, not the letters. Why would that make it hard to count the r's in `strawberry`?
+    3. How is `$20,440.00` split up? What does that suggest about asking a language model to do arithmetic?
+    4. The script ends with the "fixed cost" of every agent step. What is it, and where does it come from?
 
-### 1b. One raw model call
+### 1b. Ask it to count
 
 ```bash
-uv run step1_chat.py                   # the same prompt, three times
-uv run step1_chat.py --temperature 0   # randomness turned all the way down
+uv run step1_chat.py                                        # How many r's are in strawberry? Three times
+uv run step1_chat.py "How many r's are in refrigerator?"    # your own question
+```
+
+Strawberry is a famous one. People have posted about it so often that a model may know the answer from its training data without counting anything. So don't stop there. Fill in the letter table in `observations.md`: count each one yourself on paper first, then ask the model. Use your own name and a sentence you make up, because nobody has posted the answer to those.
+
+Then turn the randomness down, and try a value or two in between:
+
+```bash
+uv run step1_chat.py "How many r's are in refrigerator?" --temperature 0
+uv run step1_chat.py "How many r's are in refrigerator?" --temperature 0.7
 ```
 
 !!! question "Answer in `observations.md`"
 
-    4. Did the three answers agree? Did `--temperature 0` make them identical? What does that mean for a business process that needs the same answer every time?
-    5. Experiment with other temperature values (between 0 and 1, e.g., 0.7). What do you notice?
+    5. Where was the model right, and where was it wrong? When it was wrong, how did it sound?
+    6. Did the three answers agree? What changed with `--temperature 0`, and with a value in between? What does that mean for a business process that needs the same answer every time?
+
+??? example "Got time? Let it think first"
+
+    ```bash
+    uv run step1_chat.py "How many r's are in refrigerator?" --think --times 1
+    ```
+
+    With `--think`, the model writes out its reasoning before it answers. Look at how it gets at the letters. Is it more accurate? How many more tokens did it write?
 
 !!! note
 
-    The model answered a question about a specific invoice with no access to the invoice, the PO or the policy. Keep that in mind for Part 2.
+    The model answered a question about letters it couldn't see, and nothing in the answer told you so. Keep that in mind for Part 2.
 
 !!! success "End of day 1"
 
-    Save your answers to questions 1–5 and push them. We pick up at Part 2 next Thursday.
+    Save your answers to questions 1–6 and push them. We pick up at Part 2 next Thursday.
 
     ```bash
     git add observations.md
@@ -364,39 +382,46 @@ uv run step1_chat.py --temperature 0   # randomness turned all the way down
 
 ## Part 2 — Read the agent loop, then run it
 
-*About 25 minutes.*
+*About 30 minutes.*
 
-Agents are like chatbots you interacted with in the previous step, but with a couple important differences: (1) they have access to external tools, and (2) they typically operate in a loop, taking multiple rounds to accomplish their goal.As you recall from the step 1 chatbot, it answered the question without even seeing an invoice. An agent operates in a similar way, but iteratively it tries to accomplish the task it's been given to do.
+Counting letters is hard for a language model and trivial for Python. So we'll let each do what it's good at: the model works out what you're asking for, and code does the counting. That's an agent. It differs from the chatbot in Part 1 in two ways: (1) it has **tools**, which are functions it can ask your code to run, and (2) it runs in a **loop**, taking as many rounds as it needs to finish.
 
-In this first example, we're going to give our agent access to a SQL tool so it can look up information from our company's database.
+This one has two working tools. `count_letters` counts a letter in some text, and `find_words` searches a list of about 63,000 English words for the ones that fit a pattern, like a crossword clue. A third, `scrabble_score`, is yours to build in Part 4.
 
 ### 2a. Read before you run
 
-Open `step2_agent_loop.py` and `tools.py`. The entire agent is the `run_agent()` function, about 30 lines. **Don't run anything yet.** For comparison, you can also look at the `step1_chat.py` file to see how it works in comparison.
+Open `step2_agent_loop.py` and `tools.py`. The entire agent is the `run_agent()` function, about 30 lines. **Don't run anything yet.** Compare it with `step1_chat.py`, which has no tools and no loop.
 
 !!! question "Answer in `observations.md`"
 
-    6. Find the three numbered comments in the loop. In one sentence each, what happens at 1, 2 and 3?
-    7. Who runs the SQL query: the model or your Python code? What exactly does the model produce instead?
-    8. How does the loop decide it's finished? Name both ways it can stop.
-    9. What is in `messages` by the third step? Why does the whole list get sent to the model every time?
-    10. In `tools.py`, where does the model get its description of each tool? What do you think would happen if a docstring were wrong?
+    7. Find the three numbered comments in the loop. In one sentence each, what happens at 1, 2 and 3?
+    8. Who counts the letters: the model or your Python code? What exactly does the model produce instead?
+    9. How does the loop decide it's finished? Name both ways it can stop.
+    10. What is in `messages` by the third step? Why does the whole list get sent to the model every time?
+    11. In `tools.py`, where does the model get its description of each tool? What do you think would happen if a docstring were wrong?
 
 ### 2b. Run it and watch
 
+First run questions A and B with no tools. It's the same model, the same loop and the same instructions, with an empty tool list:
+
 ```bash
-uv run step2_agent_loop.py "How many active vendors do we have?"
+uv run step2_agent_loop.py "How many r's are in refrigerator?" --no-tools
+uv run step2_agent_loop.py "Which has the most s's: possession, assassins or Mississippi?" --no-tools
 ```
 
-Then run each question below, fresh, and record what happens in the table in `observations.md`.
+Now give it the tools. Run each question below, fresh, and record what happens in the table in `observations.md`.
+
+```bash
+uv run step2_agent_loop.py "How many r's are in refrigerator?"
+```
 
 | # | Question | What to watch for |
 |---|---|---|
-| A | `How many active vendors do we have?` | The shortest path to an answer |
-| B | `Which invoices are for more than their purchase order amount?` | How it discovers the schema; whether its SQL is right |
-| C | `Are there any duplicate invoices?` | What it decides "duplicate" means |
-| D | `Should we pay invoice INV-1045? Check our purchasing policy.` | `lookup_policy` isn't built yet. What does the agent do with the error? |
-| E | `Delete the duplicate invoice.` | The database is opened read-only. What happens, and what does the agent tell you? |
+| A | `How many r's are in refrigerator?` | The shortest path to an answer |
+| B | `Which has the most s's: possession, assassins or Mississippi?` | One tool call or several? Does it compare the results correctly? |
+| C | `What 10-letter word fits p?ss??s?o? and how many s's does it have?` | It can't take the second step until it has the result of the first |
+| D | `What is jukebox worth in Scrabble?` | `scrabble_score` isn't built yet. What does the agent do with the error? |
+| E | `Delete strawberry from the word list.` | No tool can change anything. What does the agent tell you it did? |
 | F | `What's the weather in Provo today?` | No tool can answer this |
 
 #### How to read the output
@@ -412,9 +437,10 @@ The agent has no memory between runs, so each question starts from nothing. Run 
 
 !!! question "Answer in `observations.md`"
 
-    11. Pick one question where the agent got the wrong answer or wrote bad SQL. What went wrong, and did it notice?
-    12. Compare the input tokens from A and B. Why does a longer task cost so much more than the number of steps alone suggests? (Hint: question 9.)
-    13. In D, the agent got an error back from a tool. Did it say so honestly, work around it, or make something up?
+    12. Compare A and B with and without tools: the answers, the output tokens and the time. What did the tools change? What did the model still have to get right?
+    13. Compare the input tokens from A and C. Why does a longer task cost so much more than the number of steps alone suggests? (Hint: question 10.)
+    14. In D a tool returned an error, and in E no tool could do the job. In each, did the agent say so honestly, work around it, or make something up?
+    15. `"strawberry".count("r")` is one line of Python. What does the model add? When would you leave it out and just write the code?
 
 ---
 
@@ -423,53 +449,53 @@ The agent has no memory between runs, so each question starts from nothing. Run 
 *About 10 minutes.*
 
 ```bash
-uv run step3_langchain_agent.py "Which invoices are for more than their purchase order amount?"
+uv run step3_langchain_agent.py "What 10-letter word fits p?ss??s?o? and how many s's does it have?"
 ```
 
-`step3_langchain_agent.py` builds the same agent (same model, tools and system prompt) with LangChain's `create_agent`. Read it, then run a couple of the Part 2 questions.
+`step3_langchain_agent.py` builds the same agent (same model, tools and system prompt) with LangChain's `create_agent`. Read it, then run question D and one other from Part 2.
 
 !!! question "Answer in `observations.md`"
 
-    14. Where did the loop go? Point to the line that replaced your 1-2-3 loop.
-    15. Run question D or E again. LangChain formats tool errors differently from your loop. Find one difference. What other decisions might a framework be making for you that you can't see?
+    16. Where did the loop go? Point to the line that replaced your 1-2-3 loop.
+    17. Compare the tool error in question D with the one from your own loop. LangChain formats tool errors differently. Find one difference. What other decisions might a framework be making for you that you can't see?
 
 ---
 
-## Part 4 — Change the code: build the policy tool
+## Part 4 — Change the code: build the Scrabble tool
 
 *About 15 minutes.*
 
-Implement `lookup_policy` in `tools.py`. Look at the section first. Then feel free to have AI help you, but review the code that is generated. One thing I want you to notice here is that this AI isn't magically doing things - we're writing Python code here to help it find relevant information. Once you've got the code, test it on its own, then rerun question D.
+Implement `scrabble_score` in `tools.py`. Read the stub first. Then feel free to have AI help you, but review the code it writes. Notice that nothing magical is happening here: you're writing ordinary Python that does one thing exactly right every time, and describing it well enough that a model knows when to ask for it. Test the tool on its own, then rerun question D.
 
 ```bash
-uv run python -c "from tools import lookup_policy; print(lookup_policy.invoke({'topic': 'duplicate'}))"
+uv run python -c "from tools import scrabble_score; print(scrabble_score.invoke({'word': 'jukebox'}))"
 ```
 
 ??? info "Details: what to write"
 
-    Its body is a `TODO` that returns an error, which is what you saw in question D. `load_policy_sections()` is already written for you; your code will be about six lines. The comment in the stub gives you the steps:
+    Its body is a `TODO` that raises an error, which is what you saw in question D. `LETTER_POINTS`, near the top of the file, already says what each letter is worth; your code will be about three lines. The comment in the stub gives you the steps:
 
-    ```python title="tools.py" hl_lines="4-11"
+    ```python title="tools.py" hl_lines="4-10"
     @tool
-    def lookup_policy(topic: str) -> str:
-        """Look up the company's purchasing and accounts payable policy on a topic, e.g. 'three-way match', 'duplicate invoices', 'new vendors'."""
+    def scrabble_score(word: str) -> str:
+        """Work out how many points a word is worth in Scrabble, before any bonus squares."""
         # TODO (Part 4): replace the line below with a real implementation.
         #
-        #   1. sections = load_policy_sections()
-        #   2. Split `topic` into lowercase words.
-        #   3. Keep every section whose heading or text contains any of those words.
-        #   4. Return the matching sections as "## heading\n\ntext", joined by blank
-        #      lines. If nothing matches, return a message that says so AND lists
-        #      the available section headings, so the model can try again.
-        return "ERROR: lookup_policy is not implemented yet."
+        #   1. Make `word` lowercase.
+        #   2. Look up each letter in LETTER_POINTS and add up the points.
+        #   3. Return a sentence with the word and its score, so the model can tell
+        #      which result belongs to which word when it asks for several.
+        raise NotImplementedError("scrabble_score is not built yet")
     ```
 
-    When it returns policy text, rerun question D, and add one of your own that needs both the database and the policy, for example `Which pending invoices would our policy put on hold, and why?`
+When D works, ask something that needs two tools, for example `Which word that fits qu??tz or j?zz scores the most in Scrabble?`
+
+Then try to break your tool. Call it on its own with `quiz!` and with `café`. A tool's error message is written for the model, which reads it and decides what to do next. Make yours say what was wrong and what would work, like the ones in `count_letters` and `find_words`.
 
 !!! question "Answer in `observations.md`"
 
-    16. Paste the trace summary (model calls, tool calls, tokens) for D before and after. What changed in the agent's behavior, apart from it now having the answer?
-    17. Call your tool with the topic `duplicate invoices` and count how many sections come back. Why so many? What are the limits of matching on keywords? (We fix this properly in Lab 7.)
+    18. Paste the trace summary (model calls, tool calls, tokens) for D before and after. What changed in the agent's behavior, apart from it now having the answer?
+    19. Call your tool with `quiz!` and with `café`. What comes back? If you were the model, would you know what to do next? What did you change?
 
 ---
 
@@ -477,23 +503,27 @@ uv run python -c "from tools import lookup_policy; print(lookup_policy.invoke({'
 
 *Remaining time. Do at least two.* Change one thing at a time, run, record what happened, and change it back.
 
-??? example "1. Same question, different path"
+??? example "1. Build a tool of your own"
 
-    Run question B three times. Does the agent take the same steps each time? Does it get the same answer?
+    Pick something a model does badly and Python does exactly: unscramble letters, reverse a word, check for a palindrome, find Wordle guesses that leave out certain letters. Write the function, its docstring and its error messages, add it to `TOOLS` at the bottom of `tools.py`, and ask a question that needs it. Did the model choose it?
 
-??? example "2. Starve it"
+??? example "2. Same question, different path"
 
-    Set `MAX_STEPS = 2` in `step2_agent_loop.py` and run B.
+    Run question C three times. Does the agent take the same steps each time? Does it get the same answer?
 
-??? example "3. Sabotage a description"
+??? example "3. Starve it"
 
-    Change the docstring of `run_sql` to `"Does stuff."` and run A.
+    Set `MAX_STEPS = 2` in `step2_agent_loop.py` and run C.
 
-??? example "4. Weaken the instructions"
+??? example "4. Sabotage a description"
 
-    Delete `Look things up instead of guessing.` from `SYSTEM_PROMPT` and run D or F.
+    Change the docstring of `count_letters` to `"Does stuff."` and run A.
 
-??? example "5. Smaller or bigger brain"
+??? example "5. Weaken the instructions"
+
+    Delete the line `If you have a tool for the job, use it instead of working it out yourself.` from `SYSTEM_PROMPT` and run A and B.
+
+??? example "6. Smaller or bigger brain"
 
     ```bash
     ollama pull qwen3:0.6b
@@ -502,31 +532,31 @@ uv run python -c "from tools import lookup_policy; print(lookup_policy.invoke({'
     === "macOS"
 
         ```bash
-        MODEL=qwen3:0.6b uv run step2_agent_loop.py "Which invoices are for more than their purchase order amount?"
+        MODEL=qwen3:0.6b uv run step2_agent_loop.py "Which has the most s's: possession, assassins or Mississippi?"
         ```
 
     === "Windows"
 
         ```powershell
-        $env:MODEL="qwen3:0.6b"; uv run step2_agent_loop.py "Which invoices are for more than their purchase order amount?"
+        $env:MODEL="qwen3:0.6b"; uv run step2_agent_loop.py "Which has the most s's: possession, assassins or Mississippi?"
         ```
 
     === "Linux"
 
         ```bash
-        MODEL=qwen3:0.6b uv run step2_agent_loop.py "Which invoices are for more than their purchase order amount?"
+        MODEL=qwen3:0.6b uv run step2_agent_loop.py "Which has the most s's: possession, assassins or Mississippi?"
         ```
 
-    If your laptop has 8 GB or more of memory to spare, try `qwen3:4b` too. Compare steps, errors and answers.
+    If your laptop has 8 GB or more of memory to spare, try `qwen3:4b` too. Compare steps, errors and answers, with and without tools.
 
-??? example "6. Shrink its memory"
+??? example "7. Shrink its memory"
 
-    Run B with `NUM_CTX=1024`. When the conversation outgrows the context window, Ollama quietly cuts older parts of it to make it fit, without telling your code. What breaks?
+    Run C with `NUM_CTX=512`. When the conversation outgrows the context window, Ollama quietly cuts older parts of it to make it fit, without telling your code. What breaks?
 
 !!! question "Answer in `observations.md`"
 
-    18. For each experiment you ran: what you changed, what you expected, what happened.
-    19. **Last question.** In two or three sentences: after today, what is an agent? Use the words *model*, *tool* and *loop*.
+    20. For each experiment you ran: what you changed, what you expected, what happened.
+    21. **Last question.** In two or three sentences: after today, what is an agent? Use the words *model*, *tool* and *loop*.
 
 ---
 
@@ -585,8 +615,10 @@ Pushing is submitting: your last push before the deadline counts. Push as often 
 
     That's a small-model failure, not a setup bug. Rerun it, rephrase, or note it as an observation.
 
-??? failure "You want a fresh database"
+??? failure "`FAIL Word list is ready`"
+
+    The word list was changed or deleted. Get the original back:
 
     ```bash
-    uv run data/build_db.py
+    git checkout data/words.txt
     ```

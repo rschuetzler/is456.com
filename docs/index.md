@@ -16,7 +16,7 @@ Each lab gives you the short version of every step first. If you know what to do
 
     ---
 
-    Set up `uv`, Ollama and a `.env` file, look at tokens, read a 40-line agent loop, watch it call tools, and give it a new one.
+    Set up `uv`, Ollama and a `.env` file, see why a model can't count the r's in *strawberry*, then read a 30-line agent loop that can, and give it a new tool.
 
     [:octicons-arrow-right-24: Start Lab 0](labs/lab0.md)
 
@@ -48,7 +48,7 @@ Each lab gives you the short version of every step first. If you know what to do
 
     ---
 
-    Write a skill with a script inside, wrap the Lab 0 tools as an MCP server, and run Codex unattended from a script. *Draft.*
+    Write a skill with a script inside, wrap a database and a policy lookup as an MCP server, and run Codex unattended from a script. *Draft.*
 
     [:octicons-arrow-right-24: Read the draft](labs/lab4.md)
 

@@ -11,8 +11,8 @@ icon: material/package-variant-closed
 In Lab 2 you taught the agent about one folder with `AGENTS.md`. In Lab 3 you gave it rules for one repo. Today you extend it in the two ways that travel: a **skill**, which packages how to do a task so the agent can pick it up when it's needed, and an **MCP server**, which gives the agent tools that reach into a system. Then you run it with nobody watching. By the end of this lab you will have:
 
 - [ ] read a skill, watched the agent choose to use it, and written one of your own with a script inside
-- [ ] wrapped the Lab 0 tools as an MCP server and queried the Summit Ridge database from Codex
-- [ ] seen the same Python function called by a hand-written loop, by LangChain and through MCP
+- [ ] written a policy lookup, wrapped it and two database tools as an MCP server, and queried the Summit Ridge database from Codex
+- [ ] compared three ways to give a model tools: a hand-written loop, LangChain and MCP
 - [ ] run an agent from a script, unattended, with permissions you chose for that
 - [ ] written a one-paragraph plan for Capstone 1
 
@@ -20,7 +20,7 @@ In Lab 2 you taught the agent about one folder with `AGENTS.md`. In Lab 3 you ga
 
     | When | What | Time |
     |---|---|---|
-    | **Before class** | [Part 0 — Set up](#part-0-set-up), and bring a list of five tasks you repeat | 10 min |
+    | **Before class** | [Part 0 — Set up](#part-0-set-up), including a short function to write, and bring a list of five tasks you repeat | 25 min |
     | **In class** | Parts [1](#part-1-a-skill) to [4](#part-4-capstone-1-plan) | 75 min |
     | **Submit** | Push your skill folder, `mcp_server.py`, `tools.py`, `run_digest.py`, `capstone1-plan.md` and `observations.md` ([Part 5](#part-5-commit-and-push)) | 2 min |
 
@@ -32,7 +32,7 @@ In Lab 2 you taught the agent about one folder with `AGENTS.md`. In Lab 3 you ga
 
 ## Part 0 — Set up
 
-*Before class, about 10 minutes.*
+*Before class, about 25 minutes.*
 
 Clone the repo, replacing `YOUR-GITHUB-USERNAME`, and build the environment:
 
@@ -43,10 +43,18 @@ uv sync
 uv run check_setup.py
 ```
 
-Then copy two things from your earlier labs:
+Then two things:
 
 1. Copy the `data` folder from your **Lab 2** repo into this repo's `samples` folder and name it `lab2`, so that you have `samples/lab2/spend-2026-07.csv` and the rest.
-2. Open your **Lab 0** `tools.py`, copy the body of your `lookup_policy` function, and paste it over the `TODO` in this repo's `tools.py`.
+2. Write `lookup_policy` in `tools.py`. It searches the purchasing policy in `data/policy.md` for a topic. The comment in the stub gives you the steps, and your code will be about six lines. AI can help, but review what it writes. Then test it:
+
+    ```bash
+    uv run python -c "import tools; print(tools.lookup_policy('new vendors'))"
+    ```
+
+!!! question "Answer in `observations.md`"
+
+    **Setup question.** Call your function with the topic `duplicate invoices` and count how many sections come back. Why so many? What are the limits of matching on keywords? (We fix this properly in Lab 7.)
 
 There's no `.env` in this lab. Codex keeps its own sign-in, and nothing else here needs a secret.
 
@@ -57,11 +65,11 @@ There's no `.env` in this lab. Codex keeps its own sign-in, and nothing else her
     | File | What it is |
     |---|---|
     | `.agents/skills/export-profile/` | A sample skill to read: instructions plus a script |
-    | `tools.py` | The Lab 0 tools as plain functions |
+    | `tools.py` | Two database tools, and the `lookup_policy` you write |
     | `mcp_server.py` | The MCP server. One tool is wrapped; you add the other two |
     | `try_server.py` | A small MCP client, to see what the server tells an agent |
     | `run_digest.py` | Runs Codex with nobody watching |
-    | `data/` | The Summit Ridge purchasing database builder and policy, from Lab 0 |
+    | `data/` | The Summit Ridge purchasing database builder and purchasing policy |
     | `capstone1-plan.md` | Your Capstone 1 plan |
 
 ---
@@ -163,9 +171,9 @@ Start a **new** session (`/new`) for each test so that earlier turns can't help.
 
 A skill tells the agent *how*. It can't reach anything the agent's shell can't reach. To give an agent a database, a ticket system or an API, you give it tools, and the standard way to do that across agents is the **Model Context Protocol**: the agent starts a small server program and asks it two questions, "what tools do you have?" and "run this one".
 
-### 2a. The tools you already have
+### 2a. Read the tools
 
-Open `tools.py`. These are Lab 0's three functions with LangChain's `@tool` line removed. Check that your `lookup_policy` is pasted in.
+Open `tools.py`. Its three functions reach into Summit Ridge's purchasing records: `list_tables` and `run_sql` query a database of vendors, purchase orders, receipts and invoices, and `lookup_policy` is the one you wrote before class. They're like your Lab 0 tools without LangChain's `@tool` line: plain functions that don't know who will call them.
 
 ### 2b. Wrap them
 
@@ -195,7 +203,7 @@ Send the server a query with a typo:
 uv run try_server.py run_sql query="SELEC * FROM vendors"
 ```
 
-Read what came back as the tool's result, below the `-> call` line. Ignore the long traceback, which is the server's own log and never reaches the agent. In Lab 0 the model saw the database's error message and fixed its SQL. What would it learn from this one?
+Read what came back as the tool's result, below the `-> call` line. Ignore the long traceback, which is the server's own log and never reaches the agent. In Lab 0 the model saw your tool's own error message and could try something else. What would it learn from this one?
 
 Fix it in `mcp_server.py`: catch the exception inside your `run_sql` tool and return the error message as text, starting with `ERROR:`. Run the bad query again and check that the result now says what went wrong.
 
@@ -230,7 +238,7 @@ Using the summit-ridge tools: which pending invoices are for more than their pur
 !!! question "Answer in `observations.md`"
 
     8. Which tools did it call, in what order? Paste the SQL it wrote.
-    9. The same three functions have now been called by a hand-written loop, by LangChain and through MCP. What stayed the same each time, and what changed?
+    9. You have now given a model tools three ways: with a hand-written loop, with LangChain and through MCP. What stayed the same each time, and what changed?
     10. Codex ran in a sandbox. Did the MCP server? What actually stops `run_sql` from deleting the vendors table?
     11. You install an MCP server from a stranger's GitHub repo. Name two things it could do, and say what would stop each.
 

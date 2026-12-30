@@ -16,7 +16,7 @@ In Lab 0 you judged the agent by reading its answers and deciding whether they l
 - [ ] improved a prompt one change at a time, with a score after every change
 - [ ] run the same test set on a much bigger model and compared score, speed and cost
 
-The task comes from **Summit Ridge Outfitters** again. Every invoice that arrives has to be triaged: pay it, put it on hold, or escalate it to a person. Today a model makes that call, and you find out how often it's right.
+The task comes from **Summit Ridge Outfitters**, an outdoor gear retailer whose business processes we'll use for the rest of the semester. Every invoice that arrives has to be triaged: pay it, put it on hold, or escalate it to a person. Today a model makes that call, and you find out how often it's right.
 
 !!! abstract "At a glance"
 
@@ -88,7 +88,7 @@ There are no secrets in this lab, so there's no token to paste. The habit is the
     |---|---|
     | `cases/invoices.jsonl` | 40 invoice cases, one per line, with no answers |
     | `cases/holdout.jsonl` | 20 more cases with answers. **Don't open it** until Part 4 tells you to. |
-    | `data/policy.md` | The same purchasing policy as Lab 0 |
+    | `data/policy.md` | Summit Ridge's purchasing and accounts payable policy |
     | `prompt.md` | The system prompt. This is the file you'll improve. |
     | `triage.py` | Sends one case to the model and gets a structured decision back |
     | `score.py` | Runs every case in your test set and scores the results |
@@ -299,7 +299,7 @@ Make at least four changes. Here are some to try, roughly in the order professio
 
 ??? example "3. Do the math for it"
 
-    In Lab 0 you saw how `$20,440.00` gets split into tokens. The model is being asked to compute 5% of a PO amount and compare numbers. Run with `--facts`:
+    In Lab 0 you saw how `$20,440.00` gets split into tokens, and you gave the model a tool to count letters for it. This is the same fix. The model is being asked to compute 5% of a PO amount and compare numbers. Run with `--facts`:
 
     ```bash
     uv run score.py --facts --note "computed the variance in Python"

@@ -2,7 +2,7 @@
 
 **Status:** Idea
 
-Labs 0 to 4 all use Summit Ridge's accounts payable data. Labs 5 to 9 now have a second track in customer service (returns and refunds), and the Tuesday examples move through other departments. The early labs could vary too, keeping the company and changing the department.
+Lab 0 is now about word puzzles. Labs 1 to 4 all use Summit Ridge's accounts payable data. Labs 5 to 9 now have a second track in customer service (returns and refunds), and the Tuesday examples move through other departments. The early labs could vary too, keeping the company and changing the department.
 
 In order of cost:
 
