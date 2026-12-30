@@ -419,7 +419,7 @@ uv run step2_agent_loop.py "How many e's are in nevertheless?"
 |---|---|---|
 | A | `How many e's are in nevertheless?` | The shortest path to an answer |
 | B | `How many e's are in this sentence: The three sleepy geese never agree where the seven green beetles sleep.` | Does it copy the sentence into the tool call exactly? |
-| C | `Which word starts with hip and ends with mus, and how many p's does it have?` | It can't count anything until it knows the word. How many steps does it take? If a tool returns an error, what does it do next? |
+| C | `Which word starts with hip and ends with mus, and how many p's does it have?` | There's a tool for each half of this question. Did it call both? |
 | D | `What is jukebox worth in Scrabble?` | `scrabble_score` isn't built yet. What does the agent do with the error? |
 | E | `Delete strawberry from the word list.` | No tool can change anything. What does the agent tell you it did? |
 | F | `What's the weather in Provo today?` | No tool can answer this |
@@ -439,9 +439,9 @@ The agent has no memory between runs, so each question starts from nothing. Run 
 
 !!! question "Answer in `observations.md`"
 
-    12. Compare A and B with and without tools: the answers, the output tokens and the time. What did the tools change? Did the agent always use them? What did the model still have to get right?
-    13. Compare the input tokens from A and C. Why does a longer task cost so much more than the number of steps alone suggests? (Hint: question 10.)
-    14. In D a tool returned an error, and in E no tool could do the job. In each, did the agent say so honestly, work around it, or make something up?
+    12. Compare A and B with and without tools: the answers, the output tokens and the time. What did the tools change? What did the model still have to get right?
+    13. In one of your runs with tools, compare the tokens in at step 1 and step 2. Where did the extra ones come from? What would happen to the total over a 20-step task? (Hint: question 10.)
+    14. In C, which parts of the answer came from a tool, and which did the model supply itself? In D and E, did the agent say honestly that it couldn't do the job, work around it, or make something up?
     15. `"strawberry".count("r")` is one line of Python. What does the model add? When would you leave it out and just write the code?
 
 ---
@@ -490,13 +490,13 @@ uv run python -c "from tools import scrabble_score; print(scrabble_score.invoke(
         raise NotImplementedError("scrabble_score is not built yet")
     ```
 
-When D works, ask something that needs two tools, for example `Which word starts with x and ends with phone, and what is it worth in Scrabble?`
+When D works, ask something that needs two tools, for example `Which word starts with x and ends with phone, and what is it worth in Scrabble?` Run it a few times, and check the score by calling your tool yourself. If they don't match, read the trace: which tools did the agent call? A small model often stops after the first tool and fills in the rest, and the answer sounds just as sure. Can you reword the question, or `SYSTEM_PROMPT`, so that it calls both?
 
 Then try to break your tool. Call it on its own with `quiz!` and with `café`. A tool's error message is written for the model, which reads it and decides what to do next. Make yours say what was wrong and what would work, like the ones in `count_letters` and `find_words`.
 
 !!! question "Answer in `observations.md`"
 
-    18. Paste the trace summary (model calls, tool calls, tokens) for D before and after. What changed in the agent's behavior, apart from it now having the answer?
+    18. Paste the trace summary (model calls, tool calls, tokens) for D before and after. What changed in the agent's behavior, apart from it now having the answer? Then the two-tool question: was the score right, and where did it come from?
     19. Call your tool with `quiz!` and with `café`. What comes back? If you were the model, would you know what to do next? What did you change?
 
 ---
@@ -507,7 +507,7 @@ Then try to break your tool. Call it on its own with `quiz!` and with `café`. A
 
 ??? example "1. Let it think"
 
-    In `SYSTEM_PROMPT`, delete the line that starts with `Tool results are exact.` Then run B a few times with thinking turned on:
+    In `SYSTEM_PROMPT`, delete the line that starts with `Tool results are exact.` Then run B two or three times with thinking turned on. Each run can take a minute or more:
 
     ```bash
     uv run step2_agent_loop.py "How many e's are in this sentence: The three sleepy geese never agree where the seven green beetles sleep." --think
@@ -521,11 +521,11 @@ Then try to break your tool. Call it on its own with `quiz!` and with `café`. A
 
 ??? example "3. Same question, different path"
 
-    Run question C three times. Does the agent take the same steps each time? Does it get the same answer?
+    Run question C three times with `--think`. Does the agent take the same steps each time? Does it get the same answer?
 
 ??? example "4. Starve it"
 
-    Set `MAX_STEPS = 2` in `step2_agent_loop.py` and run C.
+    Set `MAX_STEPS = 1` in `step2_agent_loop.py` and run A. The tool ran and returned the right count. Why is there no answer?
 
 ??? example "5. Sabotage a description"
 
@@ -559,11 +559,11 @@ Then try to break your tool. Call it on its own with `quiz!` and with `café`. A
         MODEL=qwen3:0.6b uv run step2_agent_loop.py "How many e's are in this sentence: The three sleepy geese never agree where the seven green beetles sleep."
         ```
 
-    If your laptop has 8 GB or more of memory to spare, try `qwen3:4b` too. Compare steps, errors and answers, with and without tools.
+    If your laptop has 8 GB or more of memory to spare, try `qwen3:4b` too, and give it question C. Does it call both tools? Compare steps, errors and answers.
 
 ??? example "8. Shrink its memory"
 
-    Run C with `NUM_CTX=512`. When the conversation outgrows the context window, Ollama quietly cuts older parts of it to make it fit, without telling your code. What breaks?
+    Run A with `NUM_CTX=256`. That's smaller than the instructions and tool descriptions alone (see question 4). When the conversation outgrows the context window, Ollama quietly cuts older parts of it to make it fit, without telling your code. What breaks?
 
 !!! question "Answer in `observations.md`"
 
