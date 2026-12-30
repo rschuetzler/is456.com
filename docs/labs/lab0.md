@@ -339,27 +339,27 @@ uv run step1_tokens.py "your text here"
 
 ```bash
 uv run step1_chat.py                                        # How many r's are in strawberry? Three times
-uv run step1_chat.py "How many r's are in refrigerator?"    # your own question
+uv run step1_chat.py "How many e's are in nevertheless?"    # your own question
 ```
 
-Strawberry is a famous one. People have posted about it so often that a model may know the answer from its training data without counting anything. So don't stop there. Fill in the letter table in `observations.md`: count each one yourself on paper first, then ask the model. Use your own name and a sentence you make up, because nobody has posted the answer to those.
+The model never saw the letters, so watch what it does: it usually spells the word out from memory and counts that. Sometimes its memory is good. Strawberry is also famous, and people have posted about it so often that the model may simply know the answer. So don't stop there. Fill in the letter table in `observations.md`: count each one yourself on paper first, then ask the model. Use your own name and a sentence you make up, because nobody has posted the answer to those.
 
 Then turn the randomness down, and try a value or two in between:
 
 ```bash
-uv run step1_chat.py "How many r's are in refrigerator?" --temperature 0
-uv run step1_chat.py "How many r's are in refrigerator?" --temperature 0.7
+uv run step1_chat.py "How many e's are in nevertheless?" --temperature 0
+uv run step1_chat.py "How many e's are in nevertheless?" --temperature 0.7
 ```
 
 !!! question "Answer in `observations.md`"
 
-    5. Where was the model right, and where was it wrong? When it was wrong, how did it sound?
+    5. Where was the model right, and where was it wrong? Check the letters it wrote out, not only the final number. When it was wrong, how did it sound?
     6. Did the three answers agree? What changed with `--temperature 0`, and with a value in between? What does that mean for a business process that needs the same answer every time?
 
 ??? example "Got time? Let it think first"
 
     ```bash
-    uv run step1_chat.py "How many r's are in refrigerator?" --think --times 1
+    uv run step1_chat.py "How many e's are in nevertheless?" --think --times 1
     ```
 
     With `--think`, the model writes out its reasoning before it answers. Look at how it gets at the letters. Is it more accurate? How many more tokens did it write?
@@ -386,7 +386,7 @@ uv run step1_chat.py "How many r's are in refrigerator?" --temperature 0.7
 
 Counting letters is hard for a language model and trivial for Python. So we'll let each do what it's good at: the model works out what you're asking for, and code does the counting. That's an agent. It differs from the chatbot in Part 1 in two ways: (1) it has **tools**, which are functions it can ask your code to run, and (2) it runs in a **loop**, taking as many rounds as it needs to finish.
 
-This one has two working tools. `count_letters` counts a letter in some text, and `find_words` searches a list of about 63,000 English words for the ones that fit a pattern, like a crossword clue. A third, `scrabble_score`, is yours to build in Part 4.
+This one has two working tools. `count_letters` counts a letter in some text, and `find_words` searches a list of about 63,000 English words for the ones that fit a pattern, such as `*ology`. A third, `scrabble_score`, is yours to build in Part 4.
 
 ### 2a. Read before you run
 
@@ -405,21 +405,21 @@ Open `step2_agent_loop.py` and `tools.py`. The entire agent is the `run_agent()`
 First run questions A and B with no tools. It's the same model, the same loop and the same instructions, with an empty tool list:
 
 ```bash
-uv run step2_agent_loop.py "How many r's are in refrigerator?" --no-tools
-uv run step2_agent_loop.py "Which has the most s's: possession, assassins or Mississippi?" --no-tools
+uv run step2_agent_loop.py "How many e's are in nevertheless?" --no-tools
+uv run step2_agent_loop.py "How many e's are in this sentence: The three sleepy geese never agree where the seven green beetles sleep." --no-tools
 ```
 
 Now give it the tools. Run each question below, fresh, and record what happens in the table in `observations.md`.
 
 ```bash
-uv run step2_agent_loop.py "How many r's are in refrigerator?"
+uv run step2_agent_loop.py "How many e's are in nevertheless?"
 ```
 
 | # | Question | What to watch for |
 |---|---|---|
-| A | `How many r's are in refrigerator?` | The shortest path to an answer |
-| B | `Which has the most s's: possession, assassins or Mississippi?` | One tool call or several? Does it compare the results correctly? |
-| C | `What 10-letter word fits p?ss??s?o? and how many s's does it have?` | It can't take the second step until it has the result of the first |
+| A | `How many e's are in nevertheless?` | The shortest path to an answer |
+| B | `How many e's are in this sentence: The three sleepy geese never agree where the seven green beetles sleep.` | Does it copy the sentence into the tool call exactly? |
+| C | `Which words start with b and end with keeper, and how many e's does each one have?` | It can't count anything until it knows which words there are. How many steps does it take? |
 | D | `What is jukebox worth in Scrabble?` | `scrabble_score` isn't built yet. What does the agent do with the error? |
 | E | `Delete strawberry from the word list.` | No tool can change anything. What does the agent tell you it did? |
 | F | `What's the weather in Provo today?` | No tool can answer this |
@@ -437,7 +437,7 @@ The agent has no memory between runs, so each question starts from nothing. Run 
 
 !!! question "Answer in `observations.md`"
 
-    12. Compare A and B with and without tools: the answers, the output tokens and the time. What did the tools change? What did the model still have to get right?
+    12. Compare A and B with and without tools: the answers, the output tokens and the time. What did the tools change? Did the agent always use them? What did the model still have to get right?
     13. Compare the input tokens from A and C. Why does a longer task cost so much more than the number of steps alone suggests? (Hint: question 10.)
     14. In D a tool returned an error, and in E no tool could do the job. In each, did the agent say so honestly, work around it, or make something up?
     15. `"strawberry".count("r")` is one line of Python. What does the model add? When would you leave it out and just write the code?
@@ -449,7 +449,7 @@ The agent has no memory between runs, so each question starts from nothing. Run 
 *About 10 minutes.*
 
 ```bash
-uv run step3_langchain_agent.py "What 10-letter word fits p?ss??s?o? and how many s's does it have?"
+uv run step3_langchain_agent.py "Which words start with b and end with keeper, and how many e's does each one have?"
 ```
 
 `step3_langchain_agent.py` builds the same agent (same model, tools and system prompt) with LangChain's `create_agent`. Read it, then run question D and one other from Part 2.
@@ -488,7 +488,7 @@ uv run python -c "from tools import scrabble_score; print(scrabble_score.invoke(
         raise NotImplementedError("scrabble_score is not built yet")
     ```
 
-When D works, ask something that needs two tools, for example `Which word that fits qu??tz or j?zz scores the most in Scrabble?`
+When D works, ask something that needs two tools, for example `Which words start with q and end with z, and what is each one worth in Scrabble?`
 
 Then try to break your tool. Call it on its own with `quiz!` and with `café`. A tool's error message is written for the model, which reads it and decides what to do next. Make yours say what was wrong and what would work, like the ones in `count_letters` and `find_words`.
 
@@ -521,7 +521,7 @@ Then try to break your tool. Call it on its own with `quiz!` and with `café`. A
 
 ??? example "5. Weaken the instructions"
 
-    Delete the line `If you have a tool for the job, use it instead of working it out yourself.` from `SYSTEM_PROMPT` and run A and B.
+    Delete the sentences `If one of your tools fits the question, always call it, even if the question looks easy. Don't count letters or think of words yourself.` from `SYSTEM_PROMPT` and run A and B a few times. Does the agent still use its tools?
 
 ??? example "6. Smaller or bigger brain"
 
@@ -532,26 +532,26 @@ Then try to break your tool. Call it on its own with `quiz!` and with `café`. A
     === "macOS"
 
         ```bash
-        MODEL=qwen3:0.6b uv run step2_agent_loop.py "Which has the most s's: possession, assassins or Mississippi?"
+        MODEL=qwen3:0.6b uv run step2_agent_loop.py "How many e's are in this sentence: The three sleepy geese never agree where the seven green beetles sleep."
         ```
 
     === "Windows"
 
         ```powershell
-        $env:MODEL="qwen3:0.6b"; uv run step2_agent_loop.py "Which has the most s's: possession, assassins or Mississippi?"
+        $env:MODEL="qwen3:0.6b"; uv run step2_agent_loop.py "How many e's are in this sentence: The three sleepy geese never agree where the seven green beetles sleep."
         ```
 
     === "Linux"
 
         ```bash
-        MODEL=qwen3:0.6b uv run step2_agent_loop.py "Which has the most s's: possession, assassins or Mississippi?"
+        MODEL=qwen3:0.6b uv run step2_agent_loop.py "How many e's are in this sentence: The three sleepy geese never agree where the seven green beetles sleep."
         ```
 
     If your laptop has 8 GB or more of memory to spare, try `qwen3:4b` too. Compare steps, errors and answers, with and without tools.
 
 ??? example "7. Shrink its memory"
 
-    Run C with `NUM_CTX=512`. When the conversation outgrows the context window, Ollama quietly cuts older parts of it to make it fit, without telling your code. What breaks?
+    Run C with `NUM_CTX=1024`. When the conversation outgrows the context window, Ollama quietly cuts older parts of it to make it fit, without telling your code. What breaks?
 
 !!! question "Answer in `observations.md`"
 
