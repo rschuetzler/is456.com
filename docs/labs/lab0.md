@@ -386,7 +386,7 @@ uv run step1_chat.py "How many e's are in nevertheless?" --temperature 0.7
 
 Counting letters is hard for a language model and trivial for Python. So we'll let each do what it's good at: the model works out what you're asking for, and code does the counting. That's an agent. It differs from the chatbot in Part 1 in two ways: (1) it has **tools**, which are functions it can ask your code to run, and (2) it runs in a **loop**, taking as many rounds as it needs to finish.
 
-This one has two working tools. `count_letters` counts a letter in some text, and `find_words` searches a list of about 63,000 English words for the ones that fit a pattern, such as `*ology`. A third, `scrabble_score`, is yours to build in Part 4.
+This one has two working tools. `count_letters` counts a letter in some text, and `find_words` searches a list of about 63,000 English words by their first and last letters. A third, `scrabble_score`, is yours to build in Part 4.
 
 ### 2a. Read before you run
 
@@ -419,7 +419,7 @@ uv run step2_agent_loop.py "How many e's are in nevertheless?"
 |---|---|---|
 | A | `How many e's are in nevertheless?` | The shortest path to an answer |
 | B | `How many e's are in this sentence: The three sleepy geese never agree where the seven green beetles sleep.` | Does it copy the sentence into the tool call exactly? |
-| C | `Which words start with b and end with keeper, and how many e's does each one have?` | It can't count anything until it knows which words there are. How many steps does it take? |
+| C | `Which word starts with hip and ends with mus, and how many p's does it have?` | It can't count anything until it knows the word. How many steps does it take? If a tool returns an error, what does it do next? |
 | D | `What is jukebox worth in Scrabble?` | `scrabble_score` isn't built yet. What does the agent do with the error? |
 | E | `Delete strawberry from the word list.` | No tool can change anything. What does the agent tell you it did? |
 | F | `What's the weather in Provo today?` | No tool can answer this |
@@ -428,10 +428,12 @@ uv run step2_agent_loop.py "How many e's are in nevertheless?"
 
 The output labels each piece:
 
-- **[thinking]** is the model reasoning to itself.
 - **[tool call]** is what it asked your code to run.
 - **[tool result]** is what your code sent back.
+- **[answer]** is the model's reply once it stops asking for tools.
 - The final line reports model calls, tokens and time.
+
+The model's thinking is turned off here, so it acts right away. You can turn it on with `--think`, and the first experiment in Part 5 does.
 
 The agent has no memory between runs, so each question starts from nothing. Run one of them again with `--show-messages` to print the full conversation exactly as the model last saw it.
 
@@ -449,7 +451,7 @@ The agent has no memory between runs, so each question starts from nothing. Run 
 *About 10 minutes.*
 
 ```bash
-uv run step3_langchain_agent.py "Which words start with b and end with keeper, and how many e's does each one have?"
+uv run step3_langchain_agent.py "Which word starts with hip and ends with mus, and how many p's does it have?"
 ```
 
 `step3_langchain_agent.py` builds the same agent (same model, tools and system prompt) with LangChain's `create_agent`. Read it, then run question D and one other from Part 2.
@@ -488,7 +490,7 @@ uv run python -c "from tools import scrabble_score; print(scrabble_score.invoke(
         raise NotImplementedError("scrabble_score is not built yet")
     ```
 
-When D works, ask something that needs two tools, for example `Which words start with q and end with z, and what is each one worth in Scrabble?`
+When D works, ask something that needs two tools, for example `Which word starts with x and ends with phone, and what is it worth in Scrabble?`
 
 Then try to break your tool. Call it on its own with `quiz!` and with `café`. A tool's error message is written for the model, which reads it and decides what to do next. Make yours say what was wrong and what would work, like the ones in `count_letters` and `find_words`.
 
@@ -503,27 +505,37 @@ Then try to break your tool. Call it on its own with `quiz!` and with `café`. A
 
 *Remaining time. Do at least two.* Change one thing at a time, run, record what happened, and change it back.
 
-??? example "1. Build a tool of your own"
+??? example "1. Let it think"
+
+    In `SYSTEM_PROMPT`, delete the line that starts with `Tool results are exact.` Then run B a few times with thinking turned on:
+
+    ```bash
+    uv run step2_agent_loop.py "How many e's are in this sentence: The three sleepy geese never agree where the seven green beetles sleep." --think
+    ```
+
+    Read the **[thinking]** after the tool result comes back. Does the model believe its tool? Compare the answers, tokens and time with your earlier runs.
+
+??? example "2. Build a tool of your own"
 
     Pick something a model does badly and Python does exactly: unscramble letters, reverse a word, check for a palindrome, find Wordle guesses that leave out certain letters. Write the function, its docstring and its error messages, add it to `TOOLS` at the bottom of `tools.py`, and ask a question that needs it. Did the model choose it?
 
-??? example "2. Same question, different path"
+??? example "3. Same question, different path"
 
     Run question C three times. Does the agent take the same steps each time? Does it get the same answer?
 
-??? example "3. Starve it"
+??? example "4. Starve it"
 
     Set `MAX_STEPS = 2` in `step2_agent_loop.py` and run C.
 
-??? example "4. Sabotage a description"
+??? example "5. Sabotage a description"
 
     Change the docstring of `count_letters` to `"Does stuff."` and run A.
 
-??? example "5. Weaken the instructions"
+??? example "6. Weaken the instructions"
 
-    Delete the sentences `If one of your tools fits the question, always call it, even if the question looks easy. Don't count letters or think of words yourself.` from `SYSTEM_PROMPT` and run A and B a few times. Does the agent still use its tools?
+    Delete `Call it once for each word you need to check.` and the whole line after it from `SYSTEM_PROMPT` and run A and B a few times. Does the agent still use its tools?
 
-??? example "6. Smaller or bigger brain"
+??? example "7. Smaller or bigger brain"
 
     ```bash
     ollama pull qwen3:0.6b
@@ -549,9 +561,9 @@ Then try to break your tool. Call it on its own with `quiz!` and with `café`. A
 
     If your laptop has 8 GB or more of memory to spare, try `qwen3:4b` too. Compare steps, errors and answers, with and without tools.
 
-??? example "7. Shrink its memory"
+??? example "8. Shrink its memory"
 
-    Run C with `NUM_CTX=1024`. When the conversation outgrows the context window, Ollama quietly cuts older parts of it to make it fit, without telling your code. What breaks?
+    Run C with `NUM_CTX=512`. When the conversation outgrows the context window, Ollama quietly cuts older parts of it to make it fit, without telling your code. What breaks?
 
 !!! question "Answer in `observations.md`"
 
